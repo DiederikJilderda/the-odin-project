@@ -25,14 +25,14 @@ const visibilityIcons = [hiddenImg, visibleImg];
 // Import event functions 
 import { dummy } from "./dummy.js"; 
 
-import { initialiseGlobalStates } from "./globalStates.js"; 
-let globalStates = initialiseGlobalStates();
+import { initialiseGlobalStates } from "./initialiseGlobalStates.js"; 
+const globalStates = initialiseGlobalStates();
 
-import { toggleExpand } from "./toggle-expand.js"; 
-import { toggleVisibility } from "./toggle-visibility.js";
+import { toggleExpand } from "./toggleExpand.js"; 
+import { toggleVisibility } from "./toggleVisibility.js";
 
 // import tabs list 
-let dashboardTabList = [];
+let dashboardTabList = globalStates.dashboardTabList;
 
 export function staticLayout() {
     const body = document.querySelector("body"); 

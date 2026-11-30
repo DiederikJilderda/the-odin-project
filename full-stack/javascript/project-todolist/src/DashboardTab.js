@@ -1,10 +1,15 @@
+// import { initialiseGlobalStates } from "./globalStates.js"; 
+// const globalStates = initialiseGlobalStates();
+
+// import { saveGlobalState } from "./saveGlobalState.js";
+
+
 export class DashboardTab {
     constructor() {
         this.totalElement = null; 
         this.dashboardElement = null; 
-
-        // updateStorageTabs();
     }
+    
     // create project UI display 
     newProjectDisplay(parentNode) {
         // query parent element 
@@ -239,3 +244,26 @@ export class ProjectTab extends DashboardTab {
     }
 
 }
+
+
+
+// export class DashboardTab {
+
+// }
+
+// export class HighlightTab extends DashboardTab {
+//     constructor(name) {
+//         super(); 
+//         this.name = name; 
+//     }
+
+// }
+
+// export class ProjectTab extends DashboardTab {
+//     constructor(name, color) {
+//         super(); 
+//         this.name = name; 
+//         this.color = color; 
+//     }
+// }
+
