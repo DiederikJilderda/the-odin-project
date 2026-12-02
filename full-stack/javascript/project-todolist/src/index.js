@@ -23,10 +23,6 @@ import { staticLayout } from "./staticLayout.js";
 // import { toggleVisibility } from "./toggle-visibility.js";
 
 
-
-
-
-
 (function() {
     staticLayout();
 

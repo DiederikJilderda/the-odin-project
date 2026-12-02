@@ -2,8 +2,8 @@
 // import collapseImg from "./images/collapsed.png"; 
 
 import { saveGlobalState } from "./saveGlobalState.js";
-import { initialiseGlobalStates } from "./initialiseGlobalStates.js"; 
-const globalStates = initialiseGlobalStates();
+import { setGlobalStates } from "./setGlobalStates.js"; 
+const globalStates = setGlobalStates();
 
 
 export function toggleExpand() {

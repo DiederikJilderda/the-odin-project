@@ -9,9 +9,9 @@ export function dynamicProjectDropdown(project) {
             projectOption.textContent = tab.projectName;
             projectInput.append(projectOption);
 
-            if (tab.projectName === project.projectName) {
-                    projectOption.selected = true;
-            }
+            // if (tab.projectName === project.projectName) {
+            //         projectOption.selected = true;
+            // }
         }
     }
 

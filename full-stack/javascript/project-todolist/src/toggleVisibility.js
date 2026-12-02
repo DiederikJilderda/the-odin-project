@@ -2,8 +2,8 @@
 // import visibleImg from "./images/visibility/visible grey70.png";
 
 import { saveGlobalState } from "./saveGlobalState.js";
-import { initialiseGlobalStates } from "./initialiseGlobalStates.js"; 
-const globalStates = initialiseGlobalStates();
+import { setGlobalStates } from "./setGlobalStates.js"; 
+const globalStates = setGlobalStates();
 
 
 export function toggleVisibility() {

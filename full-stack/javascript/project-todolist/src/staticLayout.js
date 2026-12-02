@@ -6,6 +6,8 @@
 // import hiddenImg from "./images/visibility/hidden grey200.png";
 // import visibleImg from "./images/visibility/visible grey70.png";
 
+
+
 // Import images 
 const logoImg = "./images/logo.png";
 const todayImg = "./images/today.png";
@@ -21,18 +23,20 @@ const expandIcons = [expandImg, collapseImg];
 const visibilityIcons = [hiddenImg, visibleImg]; 
 
 
-
 // Import event functions 
-import { dummy } from "./dummy.js"; 
-
-import { initialiseGlobalStates } from "./initialiseGlobalStates.js"; 
-const globalStates = initialiseGlobalStates();
+import { setGlobalStates } from "./setGlobalStates.js"; 
+const globalStates = setGlobalStates();
 
 import { toggleExpand } from "./toggleExpand.js"; 
-import { toggleVisibility } from "./toggleVisibility.js";
+import { toggleVisibility } from "./toggleVisibility.js"; 
+
+import { ProjectTab } from "./DashboardTab.js"; 
+import { taskFormPopup } from "./taskFormPopup.js";
+
 
 // import tabs list 
 let dashboardTabList = globalStates.dashboardTabList;
+
 
 export function staticLayout() {
     const body = document.querySelector("body"); 
@@ -118,18 +122,16 @@ export function staticLayout() {
                     }
 
                     else {
-                        // if (dashboardTabList.some( (tab) => tab.projectName.toLowerCase() === newProjectInput.value.toLowerCase())) {
-                        if (dashboardTabList.some( (tab) => tab.toLowerCase() === newProjectInput.value.toLowerCase())) {
+                        const newProjectName = newProjectInput.value;
+                        // if (dashboardTabList.some( (tab) => tab.projectName.toLowerCase() === newProjectName.toLowerCase())) {
+                        if (dashboardTabList.some( (tab) => tab.toLowerCase() === newProjectName.toLowerCase())) {
                             alert("Please use a unique project name");
-                            newProjectInput.value = "";
                         }
 
                         else {
-                            dummy("new project through button");
-                            dashboardTabList.push(newProjectInput.value);
+                            dashboardTabList.push(newProjectName);
                             console.log(dashboardTabList);
-
-                            // new ProjectTab(name, projectColors[colorIndex]);
+                            new ProjectTab(newProjectName);
                         }
                         
                         newProjectInput.value = "";
@@ -159,14 +161,12 @@ export function staticLayout() {
                     globalStates.expanded === true ? expand.src = expandIcons[0] : expand.src = expandIcons[1];
                     expand.title = "Collapse/expand tasks"; 
                     expand.classList.add("expand");
-                    // expand.addEventListener("click", () => dummy("toggled expansion"));
                     expand.addEventListener("click", () => toggleExpand());
 
                     const visible = document.createElement("img");
                     globalStates.visible === false ? visible.src = visibilityIcons[0] : visible.src = visibilityIcons[1];
                     visible.title = "Toggle completed task visibility"; 
                     visible.classList.add("visibility");
-                    // visible.addEventListener("click", () => dummy("toggled visibility"));
                     visible.addEventListener("click", () => toggleVisibility());
 
                 mainKey.append(expand, visible);
@@ -184,8 +184,7 @@ export function staticLayout() {
                 newTaskButton.type = "button"; 
                 newTaskButton.classList.add("button-new-task");
                 newTaskButton.textContent = "+"; 
-                newTaskButton.addEventListener("click", () => dummy("clicked new task"));
-                // newTaskButton.addEventListener("click", () => taskFormPopup());
+                newTaskButton.addEventListener("click", () => taskFormPopup());
             
             newTaskRow.append(newTaskButton);
 
