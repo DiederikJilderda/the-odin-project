@@ -8,8 +8,7 @@ import { saveGlobalState } from "./saveGlobalState.js";
 
 export class DashboardTab {
     constructor() {
-
-        // this.totalElement = null; 
+        this.totalElement = null; 
         this.dashboardElement = null; 
     }
 
@@ -95,20 +94,20 @@ export class DashboardTab {
     //     } 
     // }
 
-    // updateDashboardNumbers() {
-    //     // console.log(dashboardTabList);
-    //     for (const tab of dashboardTabList) {
-    //         let totalTasks = 0; 
+    updateDashboardNumbers() {
+        // console.log(dashboardTabList);
+        for (const tab of dashboardTabList) {
+            let totalTasks = 0; 
 
-    //         for (const task of tab.filterTasks()) {
-    //             if (task.completed === false){
-    //                 totalTasks++; 
-    //             }
-    //         }
+            for (const task of tab.filterTasks()) {
+                if (task.completed === false){
+                    totalTasks++; 
+                }
+            }
 
-    //         tab.totalElement.textContent = totalTasks; 
-    //     }
-    // }
+            tab.totalElement.textContent = totalTasks; 
+        }
+    }
 }
 
 export class HighlightTab extends DashboardTab {
@@ -150,12 +149,12 @@ export class HighlightTab extends DashboardTab {
 }
 
 export class ProjectTab extends DashboardTab {
-    constructor(projectName) {
+    constructor(projectName, color) {
         super();
         
         this.projectName = projectName;
         this.parentNode = ".dashboard-projects";
-        // this.color = color;
+        this.color = color;
 
         // this.setFocus();
     }

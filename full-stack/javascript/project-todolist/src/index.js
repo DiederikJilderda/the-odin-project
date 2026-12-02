@@ -1,6 +1,5 @@
 // import "./styles.css";
 
-import { staticLayout } from "./staticLayout.js";
 
 // import { initialiseGlobalStates } from "./globalStates.js"; 
 // let globalStates = initialiseGlobalStates();
@@ -23,11 +22,19 @@ import { staticLayout } from "./staticLayout.js";
 // import { toggleVisibility } from "./toggle-visibility.js";
 
 
-(function() {
-    staticLayout();
 
-    // Highlights 
-    // newProjectHandler("Highlight", "All");
-    // newProjectHandler("Highlight", "Due today");
-    // newProjectHandler("Highlight", "High priority");
+import { setGlobalStates } from "./setGlobalStates.js"; 
+import { staticLayout } from "./staticLayout.js";
+import { renderDashboard } from "./renderDashboard.js";
+import { newProjectHandler } from "./newProjectHandler.js";
+import { ProjectTab } from "./DashboardTab.js";
+import { renderDashboardNumbers } from "./renderDashboardNumbers.js"
+
+
+(function() {
+    const globalStates = setGlobalStates();
+    staticLayout(globalStates); 
+
+    renderDashboard(globalStates);
+    // renderDashboardNumbers(globalStates);
 })();

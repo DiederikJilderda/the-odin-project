@@ -1,11 +1,13 @@
-function renderDashboardDisplay(dashboardTab) {
+import { ProjectTab } from "./DashboardTab.js";
+
+function renderDashboardTab(dashboardTab) {
     // query parent element 
-    const dashboard = document.querySelector(parentNode);                      // set parent container 
+    const dashboard = document.querySelector(dashboardTab.parentNode);                      // set parent container 
 
         // new dashboard tab 
         const newDashboardTab = document.createElement("div");
         newDashboardTab.classList.add("dashboard-tab");
-        this.dashboardElement = newDashboardTab; 
+        dashboardTab.dashboardElement = newDashboardTab; 
         dashboard.append(newDashboardTab); 
 
 
@@ -17,8 +19,8 @@ function renderDashboardDisplay(dashboardTab) {
             const newTasks = document.createElement("div"); 
             newTasks.setAttribute("title", "Uncompleted tasks");
             newTasks.classList.add("number-tasks"); 
-            this.totalElement = newTasks; 
-            // this.updateDashboardNumbers();                                                // update dashboard numbers
+            dashboardTab.totalElement = newTasks; 
+            // dashboardTab.updateDashboardNumbers();                                                // update dashboard numbers
 
             newRow.append(newTasks); 
 
@@ -26,7 +28,7 @@ function renderDashboardDisplay(dashboardTab) {
     // append project name 
     const newProjectName = document.createElement("div");
     newProjectName.classList.add("dashboard-projectname"); 
-    newProjectName.textContent = this.projectName; 
+    newProjectName.textContent = dashboardTab.projectName; 
     newDashboardTab.append(newProjectName);
 
     
@@ -35,18 +37,18 @@ function renderDashboardDisplay(dashboardTab) {
         const inputColor = document.createElement("input"); 
         inputColor.classList.add("input-project-color");
         inputColor.setAttribute("type", "color");
-        inputColor.value = this.color;
+        inputColor.value = dashboardTab.color;
         newDashboardTab.append(inputColor); 
 
         inputColor.addEventListener("click", (event) => {event.stopPropagation()});
-        inputColor.addEventListener("change", () => {this.color = inputColor.value; 
+        inputColor.addEventListener("change", () => {dashboardTab.color = inputColor.value; 
                                                         activeTab.renderTasks();
                                                     });
     }
 
 
     // append delete button 
-    if (this instanceof ProjectTab) {
+    if (dashboardTab instanceof ProjectTab) {
         const projectDeleteButton = document.createElement("button"); 
         projectDeleteButton.classList.add("button-delete-project"); 
         projectDeleteButton.setAttribute("type", "button"); 
@@ -54,19 +56,17 @@ function renderDashboardDisplay(dashboardTab) {
 
         newDashboardTab.append(projectDeleteButton); 
 
-        projectDeleteButton.addEventListener("click", (event) => {  this.deleteDashboardTab(event)
+        projectDeleteButton.addEventListener("click", (event) => {  dashboardTab.deleteDashboardTab(event)
                                                                     }
                                                                     );
     }
 
     // attach event listeners
-    newDashboardTab.addEventListener("click", (event) => this.setFocus(event)); 
+    newDashboardTab.addEventListener("click", (event) => dashboardTab.setFocus(event)); 
 }
 
-export function renderDashboards(globalStates) {
-    const dashboardTabList = globalStates.dashboardTabList; 
-
-    for (const tab of dashboardTabList) {
-        renderDashboardDisplay(tab);
+export function renderDashboard(globalStates) {
+    for (const tab of globalStates.dashboardTabList) {
+        renderDashboardTab(tab);
     }
 }

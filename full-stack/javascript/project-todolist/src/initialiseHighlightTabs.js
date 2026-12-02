@@ -6,4 +6,6 @@ export function initialiseHighlightTabs(defaultState) {
         new HighlightTab("Due today"),
         new HighlightTab("High priority")
     ); 
+
+    defaultState.activeTab = defaultState.dashboardTabList[0];
 }

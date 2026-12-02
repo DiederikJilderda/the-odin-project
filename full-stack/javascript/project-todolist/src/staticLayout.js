@@ -23,22 +23,19 @@ const expandIcons = [expandImg, collapseImg];
 const visibilityIcons = [hiddenImg, visibleImg]; 
 
 
-// Import event functions 
-import { setGlobalStates } from "./setGlobalStates.js"; 
-const globalStates = setGlobalStates();
 
+
+// Import event functions 
 import { toggleExpand } from "./toggleExpand.js"; 
 import { toggleVisibility } from "./toggleVisibility.js"; 
 
-import { ProjectTab } from "./DashboardTab.js"; 
+import { saveGlobalState } from "./saveGlobalState.js";
+import { newProjectHandler } from "./newProjectHandler.js";
+// import { ProjectTab } from "./DashboardTab.js"; 
 import { taskFormPopup } from "./taskFormPopup.js";
 
 
-// import tabs list 
-let dashboardTabList = globalStates.dashboardTabList;
-
-
-export function staticLayout() {
+export function staticLayout(globalStates) {    
     const body = document.querySelector("body"); 
 
     // Sidebar 
@@ -123,15 +120,14 @@ export function staticLayout() {
 
                     else {
                         const newProjectName = newProjectInput.value;
-                        // if (dashboardTabList.some( (tab) => tab.projectName.toLowerCase() === newProjectName.toLowerCase())) {
-                        if (dashboardTabList.some( (tab) => tab.toLowerCase() === newProjectName.toLowerCase())) {
+                        if (globalStates.dashboardTabList.some( (tab) => tab.projectName.toLowerCase() === newProjectName.toLowerCase())) {
                             alert("Please use a unique project name");
                         }
 
                         else {
-                            dashboardTabList.push(newProjectName);
-                            console.log(dashboardTabList);
-                            new ProjectTab(newProjectName);
+                            newProjectHandler(newProjectName, globalStates);
+                            // new ProjectTab(newProjectName); 
+                            saveGlobalState(globalStates);
                         }
                         
                         newProjectInput.value = "";

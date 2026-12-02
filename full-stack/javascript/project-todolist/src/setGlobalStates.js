@@ -1,6 +1,6 @@
-import { saveGlobalState } from "./saveGlobalState.js";
 import { GlobalStates } from "./GlobalStates.js"; 
 import { initialiseHighlightTabs } from "./initialiseHighlightTabs.js";
+import { saveGlobalState } from "./saveGlobalState.js";
 
 // read locally stored global states or set new default states 
 export function setGlobalStates() {
