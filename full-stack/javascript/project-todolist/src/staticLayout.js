@@ -33,11 +33,11 @@ import { saveGlobalState } from "./saveGlobalState.js";
 import { newProjectHandler } from "./newProjectHandler.js";
 import { taskFormPopup } from "./taskFormPopup.js";
 
-import { readGlobalStates } from "./readGlobalStates.js";
+import { readGlobalState } from "./readGlobalState.js";
 
 
 export function staticLayout() { 
-    const globalStates = readGlobalStates();
+    const globalState = readGlobalState();
 
     const body = document.querySelector("body"); 
 
@@ -123,14 +123,12 @@ export function staticLayout() {
 
                     else {
                         const newProjectName = newProjectInput.value;
-                        if (globalStates.dashboardTabList.some( (tab) => tab.projectName.toLowerCase() === newProjectName.toLowerCase())) {
+                        if (readGlobalState().dashboardTabList.some( (tab) => tab.projectName.toLowerCase() === newProjectName.toLowerCase())) {
                             alert("Please use a unique project name");
                         }
 
                         else {
-                            newProjectHandler(newProjectName, globalStates);
-                            // new ProjectTab(newProjectName); 
-                            saveGlobalState(globalStates);
+                            newProjectHandler(newProjectName);
                         }
                         
                         newProjectInput.value = "";
@@ -157,13 +155,13 @@ export function staticLayout() {
                 mainKey.classList.add("main-key"); 
 
                     const expand = document.createElement("img");
-                    globalStates.expanded === true ? expand.src = expandIcons[0] : expand.src = expandIcons[1];
+                    globalState.expanded === true ? expand.src = expandIcons[0] : expand.src = expandIcons[1];
                     expand.title = "Collapse/expand tasks"; 
                     expand.classList.add("expand");
                     expand.addEventListener("click", () => toggleExpand());
 
                     const visible = document.createElement("img");
-                    globalStates.visible === false ? visible.src = visibilityIcons[0] : visible.src = visibilityIcons[1];
+                    globalState.visible === false ? visible.src = visibilityIcons[0] : visible.src = visibilityIcons[1];
                     visible.title = "Toggle completed task visibility"; 
                     visible.classList.add("visibility");
                     visible.addEventListener("click", () => toggleVisibility());

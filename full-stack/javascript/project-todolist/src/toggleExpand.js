@@ -2,11 +2,13 @@
 // import collapseImg from "./images/collapsed.png"; 
 
 import { saveGlobalState } from "./saveGlobalState.js";
-import { setGlobalStates } from "./setGlobalStates.js"; 
-const globalStates = setGlobalStates();
+import { readGlobalState } from "./readGlobalState.js";
+
 
 
 export function toggleExpand() {
+    const globalState = readGlobalState();
+
     const expandImg = "images/expanded.png";
     const collapseImg = "images/collapsed.png"; 
     const expandIcons = [expandImg, collapseImg]; 
@@ -14,17 +16,17 @@ export function toggleExpand() {
     const expandButton = document.querySelector(".expand");
     const mainParent = document.querySelector(".main"); 
 
-    if (globalStates.expanded === true) {
+    if (globalState.expanded === true) {
         expandButton.setAttribute("src", expandIcons[1]);
-        globalStates.expanded = false; 
-        saveGlobalState(globalStates);
+        globalState.expanded = false; 
+        saveGlobalState(globalState);
         // mainParent.style.width = "735px";
     }
 
     else {
         expandButton.setAttribute("src", expandIcons[0]);
-        globalStates.expanded = true; 
-        saveGlobalState(globalStates);
+        globalState.expanded = true; 
+        saveGlobalState(globalState);
         // mainParent.style.width = "276px";
     }
 }

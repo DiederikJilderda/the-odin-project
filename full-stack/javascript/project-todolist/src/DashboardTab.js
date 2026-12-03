@@ -1,10 +1,10 @@
-import { setGlobalStates } from "./setGlobalStates.js"; 
+import { setGlobalState } from "./setGlobalState.js"; 
 
 // let dashboardTabList = globalStates.dashboardTabList; 
 // let taskList = globalStates.taskList;
 
 import { saveGlobalState } from "./saveGlobalState.js";
-import { readGlobalStates } from "./readGlobalStates.js";
+import { readGlobalState } from "./readGlobalState.js";
 
 
 export class DashboardTab {
@@ -60,95 +60,26 @@ export class DashboardTab {
     //         task.createCardDisplay();
     //     } 
     // }
-
-    // updateDashboardNumbers() {
-    //     // console.log(dashboardTabList);
-    //     for (const tab of dashboardTabList) {
-    //         let totalTasks = 0; 
-
-    //         for (const task of tab.filterTasks()) {
-    //             if (task.completed === false){
-    //                 totalTasks++; 
-    //             }
-    //         }
-
-    //         tab.totalElement.textContent = totalTasks; 
-    //     }
-    // }
 }
 
 export class HighlightTab extends DashboardTab {
-    constructor(projectName, state) {
+    constructor(projectName) {
         super();
 
         this.projectName = projectName;
         this.type = "Highlight"; 
         this.parentNode = ".dashboard-highlights";
-
-        saveGlobalState(state);
-    }
-
-    filterTasks() {
-        let filteredTasks = [];
-
-        // All 
-        if (this.projectName === "All") {
-            filteredTasks = taskList;
-        }
-        
-        // Today
-        else if (this.projectName === "Due today") {
-            for (const task of taskList) {
-                if (task.due === today()) {
-                    filteredTasks.push(task);
-                }
-            }
-        }
-
-        // Priority 
-        else if (this.projectName === "High priority") {
-            for (const task of taskList) {
-                if (task.priority === "high") {
-                    filteredTasks.push(task);
-                }
-            }
-        }
-
-        return filteredTasks; 
     }
 }
 
 export class ProjectTab extends DashboardTab {
-    constructor(projectName, color, state) {
+    constructor(projectName, color) {
         super();
         
         this.projectName = projectName;
         this.type = "Project"; 
         this.parentNode = ".dashboard-projects";
         this.color = color;
-
-        // this.setFocus();
-
-        saveGlobalState(state);
     }
-
-    // filterTasks() {
-    //     let filteredTasks = []; 
-
-    //     for (const task of taskList) {
-    //         if (task.project === this) {
-    //             filteredTasks.push(task);
-    //         }
-    //     }
-
-    //     return filteredTasks
-    // }
-
-    // deleteTasks() {
-    //     for (const task of this.filterTasks()) {
-    //         taskList.splice(taskList.indexOf(task), 1); 
-    //     }
-    // }
-
 }
 

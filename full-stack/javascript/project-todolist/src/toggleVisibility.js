@@ -2,26 +2,27 @@
 // import visibleImg from "./images/visibility/visible grey70.png";
 
 import { saveGlobalState } from "./saveGlobalState.js";
-import { setGlobalStates } from "./setGlobalStates.js"; 
-const globalStates = setGlobalStates();
+import { readGlobalState } from "./readGlobalState.js";
 
 
 export function toggleVisibility() {
+    const globalState = readGlobalState();
+
     const hiddenImg = "./images/visibility/hidden grey200.png";
     const visibleImg = "./images/visibility/visible grey70.png";
     const visibilityIcons = [hiddenImg, visibleImg];
 
     const visibilityButton = document.querySelector(".visibility");
 
-    if (globalStates.visible === true) {
+    if (globalState.visible === true) {
         visibilityButton.setAttribute("src", visibilityIcons[0]);
-        globalStates.visible = false; 
-        saveGlobalState(globalStates);
+        globalState.visible = false; 
+        saveGlobalState(globalState);
     }
 
     else {
         visibilityButton.setAttribute("src", visibilityIcons[1]);
-        globalStates.visible = true; 
-        saveGlobalState(globalStates);
+        globalState.visible = true; 
+        saveGlobalState(globalState);
     }
 }

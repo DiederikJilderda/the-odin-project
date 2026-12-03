@@ -1,8 +1,8 @@
 import { saveGlobalState } from "./saveGlobalState.js";
-import { readGlobalStates } from "./readGlobalStates.js";
+import { readGlobalState } from "./readGlobalState.js";
 
 export function deleteDashboardTab(dashboardTab, event) {
-    const globalStates = readGlobalStates(); 
+    const globalStates = readGlobalState(); 
     let dashboardTabList = globalStates.dashboardTabList;
 
     if (window.confirm("Are you sure you want to delete this project?")) {

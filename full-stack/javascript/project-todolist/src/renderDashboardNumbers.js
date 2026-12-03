@@ -1,14 +1,16 @@
-export function renderDashboardNumbers(state) {
-    // console.log(dashboardTabList);
-    for (const tab of state.dashboardTabList) {
+import { readGlobalState } from "./readGlobalState.js";
+import { filterTasks } from "./filterTasks.js"; 
+
+export function renderDashboardNumbers() {
+    for (const dashboardTab of readGlobalState().dashboardTabList) {
         let totalTasks = 0; 
 
-        for (const task of tab.filterTasks()) {
+        for (const task of filterTasks(dashboardTab)) {
             if (task.completed === false){
                 totalTasks++; 
             }
         }
 
-        tab.totalElement.textContent = totalTasks; 
+        dashboardTab.totalElement.textContent = 5; 
     }
 }

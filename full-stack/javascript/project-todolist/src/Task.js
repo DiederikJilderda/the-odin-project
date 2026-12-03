@@ -12,8 +12,8 @@ export class Task {
         this.notes = notes; 
         this.completed = false; 
 
-        taskList.push(this);
-        activeTab.renderTasks();
+        // taskList.push(this);
+        // activeTab.renderTasks();
     }
 
     // method: create UI 

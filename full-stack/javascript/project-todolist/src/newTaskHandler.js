@@ -1,6 +1,6 @@
-import { setGlobalStates } from "./setGlobalStates.js"; 
-const globalStates = setGlobalStates(); 
-let dashboardTabList = globalStates.dashboardTabList; 
+import { setGlobalState } from "./setGlobalState.js"; 
+const globalState = setGlobalState(); 
+let dashboardTabList = globalState.dashboardTabList; 
 
 export function newTaskHandler() {
     const taskTitle = document.querySelector("#title-input").value; 
@@ -11,6 +11,6 @@ export function newTaskHandler() {
     const taskNotes = document.querySelector("#notes-input").value;
 
     new Task(taskProject, taskTitle, taskDate, taskPriority, taskNotes);
-    globalStates.activeTab.updateDashboardNumbers();
+    globalState.activeTab.updateDashboardNumbers();
     document.querySelector(".modal-background").remove();
 }

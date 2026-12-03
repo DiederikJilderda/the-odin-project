@@ -1,7 +1,7 @@
 // localStorage.removeItem("globalStates");
 
 // class for global states 
-export class GlobalStates {
+export class GlobalState {
     constructor() {
         this.visible = false;
         this.expanded = false;
@@ -12,8 +12,8 @@ export class GlobalStates {
                             "#dec392",
                             "#96c787",
                             "#87b9c7",
-                            "#af9fcc",
-                            "#c99fcc"
+                            "#c99fcc",
+                            "#af9fcc"
                         ];
 
         this.taskList = [];
