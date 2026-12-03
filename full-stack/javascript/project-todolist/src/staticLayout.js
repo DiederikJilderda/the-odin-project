@@ -31,11 +31,14 @@ import { toggleVisibility } from "./toggleVisibility.js";
 
 import { saveGlobalState } from "./saveGlobalState.js";
 import { newProjectHandler } from "./newProjectHandler.js";
-// import { ProjectTab } from "./DashboardTab.js"; 
 import { taskFormPopup } from "./taskFormPopup.js";
 
+import { readGlobalStates } from "./readGlobalStates.js";
 
-export function staticLayout(globalStates) {    
+
+export function staticLayout() { 
+    const globalStates = readGlobalStates();
+
     const body = document.querySelector("body"); 
 
     // Sidebar 

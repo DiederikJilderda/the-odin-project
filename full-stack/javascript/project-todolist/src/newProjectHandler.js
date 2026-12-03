@@ -1,27 +1,18 @@
-// dashboardtablist 
-
-// import tab list 
-// import colors 
-
-
 import { ProjectTab } from "./DashboardTab.js";
-import { renderDashboard } from "./renderDashboard.js";
 import { saveGlobalState } from "./saveGlobalState.js";
-import { clearDashboard } from "./clearDashboard.js";
+import { readGlobalStates } from "./readGlobalStates.js";
 
 
-export function newProjectHandler(name, state) { 
+export function newProjectHandler(name) {
+    const globalState = readGlobalStates();
+
     const color = state.projectColors[state.colorIndex]; 
     state.colorIndex++;
     if (state.colorIndex > 5) {
         state.colorIndex = 0;
     }
 
-    const newProject = new ProjectTab(name, color); 
-    state.dashboardTabList.push(newProject); 
+    state.dashboardTabList.push(new ProjectTab(name, color)); 
 
-    saveGlobalState(state); 
-
-    clearDashboard(); 
-    renderDashboard(state);
+    saveGlobalState(globalState); 
 }

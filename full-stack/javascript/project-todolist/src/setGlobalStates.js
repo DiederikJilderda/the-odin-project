@@ -19,6 +19,7 @@ export function setGlobalStates() {
 
     // use in memory stored profile  
     else {
+        // console.log(savedStates);
         return savedStates; 
     }
 }

@@ -4,6 +4,7 @@ import { setGlobalStates } from "./setGlobalStates.js";
 // let taskList = globalStates.taskList;
 
 import { saveGlobalState } from "./saveGlobalState.js";
+import { readGlobalStates } from "./readGlobalStates.js";
 
 
 export class DashboardTab {
@@ -12,32 +13,6 @@ export class DashboardTab {
         this.dashboardElement = null; 
     }
 
-    
-    // deleteDashboardTab(event) {
-    //     if (window.confirm("Are you sure you want to delete this project?")) {
-    //         // delete DOM element 
-    //         this.dashboardElement.remove();
-
-    //         // delete class instance 
-    //         const index = dashboardTabList.indexOf(this); 
-    //         dashboardTabList.splice(index, 1);
-
-    //         // delete underlying tasks 
-    //         this.deleteTasks(); 
-
-    //         // set focus to today tab if on project tab 
-    //         if (this === activeTab) {
-    //             dashboardTabList[0].setFocus();
-    //         }
-    //         // otherwise update display 
-    //         else {
-    //             activeTab.renderTasks();
-    //         }
-    //     }
-        
-    //     // block tab click function execution 
-    //     event.stopPropagation();
-    // }
 
     // renderTasks() {
     //     this.clearTasks();
@@ -58,14 +33,6 @@ export class DashboardTab {
     //     this.updateDashboardNumbers();
     // }
 
-    // setFocus() {
-    //     const dashboardTabs = document.querySelectorAll(".dashboard-tab");
-    //     dashboardTabs.forEach( (tab) => tab.classList.remove("dashboard-tab-active") ); 
-    //     this.dashboardElement.classList.add('dashboard-tab-active');
-
-    //     activeTab = this; 
-    //     this.renderTasks(); 
-    // }
 
     // clearTasks() {
     //     const allTasks = document.querySelectorAll(".task-card");
@@ -94,28 +61,31 @@ export class DashboardTab {
     //     } 
     // }
 
-    updateDashboardNumbers() {
-        // console.log(dashboardTabList);
-        for (const tab of dashboardTabList) {
-            let totalTasks = 0; 
+    // updateDashboardNumbers() {
+    //     // console.log(dashboardTabList);
+    //     for (const tab of dashboardTabList) {
+    //         let totalTasks = 0; 
 
-            for (const task of tab.filterTasks()) {
-                if (task.completed === false){
-                    totalTasks++; 
-                }
-            }
+    //         for (const task of tab.filterTasks()) {
+    //             if (task.completed === false){
+    //                 totalTasks++; 
+    //             }
+    //         }
 
-            tab.totalElement.textContent = totalTasks; 
-        }
-    }
+    //         tab.totalElement.textContent = totalTasks; 
+    //     }
+    // }
 }
 
 export class HighlightTab extends DashboardTab {
-    constructor(projectName) {
+    constructor(projectName, state) {
         super();
 
         this.projectName = projectName;
+        this.type = "Highlight"; 
         this.parentNode = ".dashboard-highlights";
+
+        saveGlobalState(state);
     }
 
     filterTasks() {
@@ -149,14 +119,17 @@ export class HighlightTab extends DashboardTab {
 }
 
 export class ProjectTab extends DashboardTab {
-    constructor(projectName, color) {
+    constructor(projectName, color, state) {
         super();
         
         this.projectName = projectName;
+        this.type = "Project"; 
         this.parentNode = ".dashboard-projects";
         this.color = color;
 
         // this.setFocus();
+
+        saveGlobalState(state);
     }
 
     // filterTasks() {
