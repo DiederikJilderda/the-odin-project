@@ -11,7 +11,6 @@ export function deleteDashboardTab(dashboardTab, event) {
 
         // delete class instance 
         const index = dashboardTabList.indexOf(dashboardTab); 
-        console.log(index);
         dashboardTabList.splice(index, 1);
 
         // delete underlying tasks 

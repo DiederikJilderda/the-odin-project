@@ -1,12 +1,3 @@
-import { setGlobalState } from "./setGlobalState.js"; 
-
-// let dashboardTabList = globalStates.dashboardTabList; 
-// let taskList = globalStates.taskList;
-
-import { saveGlobalState } from "./saveGlobalState.js";
-import { readGlobalState } from "./readGlobalState.js";
-
-
 export class DashboardTab {
     constructor() {
         this.totalElement = null; 

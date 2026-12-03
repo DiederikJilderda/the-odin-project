@@ -24,16 +24,20 @@ const visibilityIcons = [hiddenImg, visibleImg];
 
 
 
-
 // Import event functions 
+import { saveGlobalState } from "./saveGlobalState.js";
+import { readGlobalState } from "./readGlobalState.js";
+
 import { toggleExpand } from "./toggleExpand.js"; 
 import { toggleVisibility } from "./toggleVisibility.js"; 
 
-import { saveGlobalState } from "./saveGlobalState.js";
 import { newProjectHandler } from "./newProjectHandler.js";
+import { clearDashboard } from "./clearDashboard.js";
+import { renderDashboard } from "./renderDashboard.js";
+
+import { dummyTasks } from "./dummyTasks.js";
 import { taskFormPopup } from "./taskFormPopup.js";
 
-import { readGlobalState } from "./readGlobalState.js";
 
 
 export function staticLayout() { 
@@ -129,6 +133,8 @@ export function staticLayout() {
 
                         else {
                             newProjectHandler(newProjectName);
+                            clearDashboard();
+                            renderDashboard();
                         }
                         
                         newProjectInput.value = "";
@@ -181,7 +187,8 @@ export function staticLayout() {
                 newTaskButton.type = "button"; 
                 newTaskButton.classList.add("button-new-task");
                 newTaskButton.textContent = "+"; 
-                newTaskButton.addEventListener("click", () => taskFormPopup());
+                // newTaskButton.addEventListener("click", () => taskFormPopup());
+                newTaskButton.addEventListener("click", () => dummyTasks());
             
             newTaskRow.append(newTaskButton);
 

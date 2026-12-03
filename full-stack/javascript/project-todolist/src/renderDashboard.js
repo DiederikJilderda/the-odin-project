@@ -1,7 +1,9 @@
 import { saveGlobalState } from "./saveGlobalState.js";
 import { readGlobalState } from "./readGlobalState.js";
 import { deleteDashboardTab } from "./deleteDashboardTab.js"; 
-import { renderDashboardNumbers } from "./renderDashboardNumbers.js";
+import { totalTasks } from "./totalTasks.js";
+import { activateTab } from "./activateTab.js";
+import { renderTasks } from "./renderTasks.js";
 
 export function renderDashboard() {
     const globalState = readGlobalState();
@@ -17,7 +19,6 @@ export function renderDashboard() {
             dashboardTab.dashboardElement = newDashboardTab; 
             dashboard.append(newDashboardTab); 
 
-
                 // append numbers 
                 const newRow = document.createElement("div"); 
                 newRow.classList.add("row"); 
@@ -27,11 +28,7 @@ export function renderDashboard() {
                     newTasks.setAttribute("title", "Uncompleted tasks");
                     newTasks.classList.add("number-tasks"); 
                     dashboardTab.totalElement = newTasks; 
-                    // dashboardTab.totalElement.textContent = 0; 
-                    renderDashboardNumbers();
-                    // let value = filterTasks(dashboardTab); 
-                    // dashboardTab.totalElement.textContent = totalTasks; 
-                    // dashboardTab.updateDashboardNumbers();                                                // update dashboard numbers
+                    dashboardTab.totalElement.textContent = totalTasks(dashboardTab);
 
                     newRow.append(newTasks); 
 
@@ -70,7 +67,7 @@ export function renderDashboard() {
 
 
         // attach event listeners
-        // newDashboardTab.addEventListener("click", (event) => dashboardTab.setFocus(event)); 
+        newDashboardTab.addEventListener("click", (event) => {activateTab(dashboardTab); renderTasks(dashboardTab)}); 
             
     }
 

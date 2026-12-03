@@ -1,6 +1,11 @@
 import { GlobalState } from "./GlobalState.js";
 import { saveGlobalState } from "./saveGlobalState.js";
+import { readGlobalState } from "./readGlobalState.js";
 import { HighlightTab } from "./DashboardTab.js";
+import { activateTab } from "./activateTab.js";
+
+import { Task } from "./Task.js";
+import { today } from "./today.js"; 
 
 // read locally stored global state or set new default state 
 export function setGlobalState() {
@@ -15,10 +20,12 @@ export function setGlobalState() {
             new HighlightTab("Due today"),
             new HighlightTab("High priority")
         ); 
-        defaultState.activeTab = defaultState.dashboardTabList[0];
 
         saveGlobalState(defaultState);
 
+        // defaultState.activeTab = defaultState.dashboardTabList[0];
+        activateTab(defaultState.dashboardTabList[0]);
+        
         return defaultState; 
     }
 

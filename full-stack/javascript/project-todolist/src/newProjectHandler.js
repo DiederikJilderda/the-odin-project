@@ -1,8 +1,6 @@
 import { ProjectTab } from "./DashboardTab.js";
 import { saveGlobalState } from "./saveGlobalState.js";
 import { readGlobalState } from "./readGlobalState.js";
-import { clearDashboard } from "./clearDashboard.js";
-import { renderDashboard } from "./renderDashboard.js";
 
 
 export function newProjectHandler(projectName) {
@@ -17,8 +15,5 @@ export function newProjectHandler(projectName) {
     const newProject = new ProjectTab(projectName, color);
     globalState.dashboardTabList.push(newProject); 
     saveGlobalState(globalState);
-
-    clearDashboard();
-    renderDashboard();
 }
 

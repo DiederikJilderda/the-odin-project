@@ -18,6 +18,6 @@ export class GlobalState {
 
         this.taskList = [];
         this.dashboardTabList = [];
-        this.activeTab; 
+        // this.activeTab; 
     }
 }

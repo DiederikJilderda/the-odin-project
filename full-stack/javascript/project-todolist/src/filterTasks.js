@@ -1,4 +1,5 @@
 import { readGlobalState } from "./readGlobalState.js";
+import { today } from "./today.js";
 
 export function filterTasks(dashboardTab) {
     const taskList = readGlobalState().taskList; 
@@ -33,7 +34,7 @@ export function filterTasks(dashboardTab) {
 
     if (dashboardTab.type === "Project") {
         for (const task of taskList) {
-            if (task.project === this) {
+            if (task.project === dashboardTab) {
                 filteredTasks.push(task);
             }
         }

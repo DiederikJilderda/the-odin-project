@@ -2,16 +2,20 @@
 
 
 import { setGlobalState } from "./setGlobalState.js"; 
+import { readGlobalState } from "./readGlobalState.js";
 import { staticLayout } from "./staticLayout.js";
 import { renderDashboard } from "./renderDashboard.js";
-
-import { dummyTasks } from "./dummyTasks.js";
+import { activateTab } from "./activateTab.js";
+import { renderTasks } from "./renderTasks.js";
 
 
 (function() {
     setGlobalState();
-    dummyTasks();
 
     staticLayout(); 
     renderDashboard();
+
+    // activateTab(readGlobalState().activeTab);
+    renderTasks(readGlobalState().dashboardTabList[0]);
 })();
+

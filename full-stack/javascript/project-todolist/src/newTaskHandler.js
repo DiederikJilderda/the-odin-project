@@ -1,8 +1,9 @@
-import { setGlobalState } from "./setGlobalState.js"; 
-const globalState = setGlobalState(); 
-let dashboardTabList = globalState.dashboardTabList; 
+import { readGlobalState } from "./readGlobalState.js"; 
 
 export function newTaskHandler() {
+    const globalState = readGlobalState(); 
+    const dashboardTabList = globalState.dashboardTabList;
+    
     const taskTitle = document.querySelector("#title-input").value; 
     const projectName = document.querySelector("#project-input").value;
     const taskProject = dashboardTabList[dashboardTabList.findIndex( (tab) => tab.projectName === projectName)];
@@ -11,6 +12,6 @@ export function newTaskHandler() {
     const taskNotes = document.querySelector("#notes-input").value;
 
     new Task(taskProject, taskTitle, taskDate, taskPriority, taskNotes);
-    globalState.activeTab.updateDashboardNumbers();
+    
     document.querySelector(".modal-background").remove();
 }
