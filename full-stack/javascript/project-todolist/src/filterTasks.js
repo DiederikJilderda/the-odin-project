@@ -3,6 +3,7 @@ import { today } from "./today.js";
 
 export function filterTasks(dashboardTab) {
     const taskList = readGlobalState().taskList; 
+    // console.log(taskList);
     let filteredTasks = []; 
 
     if (dashboardTab.type === "Highlight") {

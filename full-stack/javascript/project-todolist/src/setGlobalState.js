@@ -13,7 +13,7 @@ export function setGlobalState() {
 
     // create default profile if no saved state present in memory 
     if (savedState === null) {
-        const defaultState = new GlobalState();
+        let defaultState = new GlobalState();
 
         defaultState.dashboardTabList.push(
             new HighlightTab("All"),
@@ -23,14 +23,20 @@ export function setGlobalState() {
 
         saveGlobalState(defaultState);
 
+
         // defaultState.activeTab = defaultState.dashboardTabList[0];
+
         activateTab(defaultState.dashboardTabList[0]);
-        
+
+        console.log(defaultState.activeTab);
+
+        saveGlobalState(defaultState);
         return defaultState; 
     }
 
     // use in memory stored profile  
     else {
+        // console.log("savedstate activetab is " + savedState.activeTab);
         return savedState; 
     }
 }

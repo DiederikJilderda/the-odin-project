@@ -12,3 +12,4 @@ export function activateTab(dashboardTab) {
 
     saveGlobalState(globalState);
 }
+
