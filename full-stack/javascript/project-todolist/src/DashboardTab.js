@@ -1,8 +1,33 @@
+import { selectProjectColor } from "./selectProjectColor.js"; 
+import { readGlobalState } from "./readGlobalState.js";
+import { saveGlobalState } from "./saveGlobalState.js";
+
 export class DashboardTab {
-    constructor() {
-        this.totalElement = null; 
-        this.dashboardElement = null; 
+}
+
+
+export class HighlightTab extends DashboardTab {
+    constructor(projectName) {
+        super();
+
+        this.projectName = projectName;
+        this.type = "Highlight"; 
+        this.parentNode = ".dashboard-highlights";
     }
+}
+
+
+export class ProjectTab extends DashboardTab {
+    constructor(projectName) {
+        super();
+
+        this.projectName = projectName;
+        this.type = "Project"; 
+        this.parentNode = ".dashboard-projects";
+        this.color = selectProjectColor();
+    }
+}
+
 
 
     // renderTasks() {
@@ -25,10 +50,7 @@ export class DashboardTab {
     // }
 
 
-    // clearTasks() {
-    //     const allTasks = document.querySelectorAll(".task-card");
-    //     allTasks.forEach( (task) => task.remove());
-    // }
+
 
     // updateMainTitle() {
     //     const mainTitle = document.querySelector(".main-title");
@@ -51,26 +73,3 @@ export class DashboardTab {
     //         task.createCardDisplay();
     //     } 
     // }
-}
-
-export class HighlightTab extends DashboardTab {
-    constructor(projectName) {
-        super();
-
-        this.projectName = projectName;
-        this.type = "Highlight"; 
-        this.parentNode = ".dashboard-highlights";
-    }
-}
-
-export class ProjectTab extends DashboardTab {
-    constructor(projectName, color) {
-        super();
-        
-        this.projectName = projectName;
-        this.type = "Project"; 
-        this.parentNode = ".dashboard-projects";
-        this.color = color;
-    }
-}
-

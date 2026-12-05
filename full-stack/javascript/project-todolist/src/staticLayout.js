@@ -32,8 +32,7 @@ import { toggleExpand } from "./toggleExpand.js";
 import { toggleVisibility } from "./toggleVisibility.js"; 
 
 import { newProjectHandler } from "./newProjectHandler.js";
-import { clearDashboard } from "./clearDashboard.js";
-import { renderDashboard } from "./renderDashboard.js";
+import { updateDisplay } from "./updateDisplay.js";
 
 import { dummyTasks } from "./dummyTasks.js";
 import { taskFormPopup } from "./taskFormPopup.js";
@@ -133,8 +132,7 @@ export function staticLayout() {
 
                         else {
                             newProjectHandler(newProjectName);
-                            clearDashboard();
-                            renderDashboard();
+                            updateDisplay();
                         }
                         
                         newProjectInput.value = "";

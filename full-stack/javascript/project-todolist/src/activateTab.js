@@ -1,15 +1,12 @@
 import { readGlobalState } from "./readGlobalState.js";
 import { saveGlobalState } from "./saveGlobalState.js";
+import { updateDisplay } from "./updateDisplay.js"; 
 
-export function activateTab(dashboardTab) {
+export function activateTab(activatedTab) {
     const globalState = readGlobalState(); 
-
-    const allTabs = document.querySelectorAll(".dashboard-tab");
-    allTabs.forEach( (tab) => tab.classList.remove("dashboard-tab-active"));
-
-    dashboardTab.dashboardElement.classList.add('dashboard-tab-active');
-    globalState.activeTab = dashboardTab; 
-
+    globalState.activeTab = activatedTab; 
     saveGlobalState(globalState);
+
+    updateDisplay();
 }
 

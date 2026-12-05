@@ -1,11 +1,13 @@
 import { GlobalState } from "./GlobalState.js";
 import { saveGlobalState } from "./saveGlobalState.js";
 import { readGlobalState } from "./readGlobalState.js";
-import { HighlightTab } from "./DashboardTab.js";
-import { activateTab } from "./activateTab.js";
+import { HighlightTab, ProjectTab } from "./DashboardTab.js";
+import { newProjectHandler } from "./newProjectHandler.js";
+import { startingProjects } from "./startingProjects.js";
 
 import { Task } from "./Task.js";
 import { today } from "./today.js"; 
+
 
 // read locally stored global state or set new default state 
 export function setGlobalState() {
@@ -13,7 +15,7 @@ export function setGlobalState() {
 
     // create default profile if no saved state present in memory 
     if (savedState === null) {
-        let defaultState = new GlobalState();
+        const defaultState = new GlobalState();
 
         defaultState.dashboardTabList.push(
             new HighlightTab("All"),
@@ -21,22 +23,23 @@ export function setGlobalState() {
             new HighlightTab("High priority")
         ); 
 
+        defaultState.activeTab = defaultState.dashboardTabList[0];
         saveGlobalState(defaultState);
 
-
-        // defaultState.activeTab = defaultState.dashboardTabList[0];
-
-        activateTab(defaultState.dashboardTabList[0]);
-
-        console.log(defaultState.activeTab);
+        defaultState.dashboardTabList.push(
+            new ProjectTab("Home"),
+            new ProjectTab("Work"),
+            new ProjectTab("Sport") 
+        )
+        defaultState.colorIndex = 3; 
 
         saveGlobalState(defaultState);
+
         return defaultState; 
     }
 
     // use in memory stored profile  
     else {
-        // console.log("savedstate activetab is " + savedState.activeTab);
         return savedState; 
     }
 }

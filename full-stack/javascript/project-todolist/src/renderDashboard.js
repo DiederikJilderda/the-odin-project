@@ -3,20 +3,23 @@ import { readGlobalState } from "./readGlobalState.js";
 import { deleteDashboardTab } from "./deleteDashboardTab.js"; 
 import { totalTasks } from "./totalTasks.js";
 import { activateTab } from "./activateTab.js";
-import { renderTasks } from "./renderTasks.js";
+
 
 export function renderDashboard() {
     const globalState = readGlobalState();
 
     for (const dashboardTab of globalState.dashboardTabList) {
-
         // query parent element 
         const dashboard = document.querySelector(dashboardTab.parentNode);                      // set parent container 
 
             // new dashboard tab 
             const newDashboardTab = document.createElement("div");
             newDashboardTab.classList.add("dashboard-tab");
-            dashboardTab.dashboardElement = newDashboardTab; 
+
+            if (dashboardTab.projectName === globalState.activeTab.projectName) {
+                newDashboardTab.classList.add("dashboard-tab-active");
+            }
+
             dashboard.append(newDashboardTab); 
 
                 // append numbers 
@@ -27,8 +30,7 @@ export function renderDashboard() {
                     const newTasks = document.createElement("div"); 
                     newTasks.setAttribute("title", "Uncompleted tasks");
                     newTasks.classList.add("number-tasks"); 
-                    dashboardTab.totalElement = newTasks; 
-                    dashboardTab.totalElement.textContent = totalTasks(dashboardTab);
+                    newTasks.textContent = totalTasks(dashboardTab);
 
                     newRow.append(newTasks); 
 
@@ -67,9 +69,9 @@ export function renderDashboard() {
 
 
         // attach event listeners
-        newDashboardTab.addEventListener("click", (event) => {activateTab(dashboardTab); renderTasks(dashboardTab)}); 
-            
+        newDashboardTab.addEventListener("click", () => {activateTab(dashboardTab)}); 
+        
+        saveGlobalState(globalState); 
     }
 
-    saveGlobalState(globalState); 
 }

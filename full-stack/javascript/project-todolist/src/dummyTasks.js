@@ -18,6 +18,5 @@ export function dummyTasks() {
 
 
     saveGlobalState(globalState);
-    clearDashboard();
     renderDashboard();
 }

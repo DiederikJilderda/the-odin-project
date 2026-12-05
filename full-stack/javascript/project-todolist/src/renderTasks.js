@@ -3,12 +3,12 @@ import { filterTasks } from "./filterTasks.js";
 import { deleteTask } from "./deleteTask.js"; 
 import { dynamicProjectDropdown } from "./dynamicProjectDropdown.js";
 
-export function renderTasks(dashboardTab) {
+export function renderTasks() {
     const globalState = readGlobalState(); 
     const dashboardTabList = globalState.dashboardTabList;
     const activeTab = globalState.activeTab; 
 
-    const renderTaskList = filterTasks(dashboardTab);
+    const renderTaskList = filterTasks(activeTab);
     // const renderTaskList = globalState.taskList;
 
         for (const task of renderTaskList) {

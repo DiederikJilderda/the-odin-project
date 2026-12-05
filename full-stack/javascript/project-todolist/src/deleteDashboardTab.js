@@ -3,11 +3,12 @@ import { readGlobalState } from "./readGlobalState.js";
 
 export function deleteDashboardTab(dashboardTab, event) {
     const globalStates = readGlobalState(); 
-    let dashboardTabList = globalStates.dashboardTabList;
+    const dashboardTabList = globalStates.dashboardTabList;
 
     if (window.confirm("Are you sure you want to delete this project?")) {
         // delete DOM element 
-        dashboardTab.dashboardElement.remove();
+        const domElement = event.target.closest(".dashboard-tab");
+        domElement.remove();
 
         // delete class instance 
         const index = dashboardTabList.indexOf(dashboardTab); 
