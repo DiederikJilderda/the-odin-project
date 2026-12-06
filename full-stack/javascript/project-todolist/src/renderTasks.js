@@ -2,16 +2,19 @@ import { readGlobalState } from "./readGlobalState.js";
 import { filterTasks } from "./filterTasks.js";
 import { deleteTask } from "./deleteTask.js"; 
 import { dynamicProjectDropdown } from "./dynamicProjectDropdown.js";
+import { toggleCheckbox } from "./toggleCheckbox.js"; 
+import { updateTaskProject } from "./updateTaskProject.js"; 
 
 export function renderTasks() {
     const globalState = readGlobalState(); 
-    const dashboardTabList = globalState.dashboardTabList;
     const activeTab = globalState.activeTab; 
 
     const renderTaskList = filterTasks(activeTab);
-    // const renderTaskList = globalState.taskList;
 
         for (const task of renderTaskList) {
+            updateTaskProject(task);
+            const globalState = readGlobalState();
+
             // query parent container 
             const tasksParent = document.querySelector(".tasks"); 
 
@@ -23,6 +26,7 @@ export function renderTasks() {
                     // card header 
                     const header = document.createElement("div");
                     header.classList.add("task-header"); 
+                    // console.log(task);
                     task.completed ? header.style.backgroundColor = "#c8c8c8" : header.style.backgroundColor = task.project.color;
 
                         const checkbox = document.createElement("input");
@@ -32,7 +36,7 @@ export function renderTasks() {
                             card.classList.add("completed");
                         }
 
-                        // checkbox.addEventListener("click", (event) => task.checkboxToggle(event, card));
+                        checkbox.addEventListener("click", (event) => toggleCheckbox(event));
 
                         const titleInput = document.createElement("input");
                         titleInput.setAttribute("type", "text");
@@ -170,7 +174,6 @@ export function renderTasks() {
                     }
                     else {
                         card.append(header);
-                        // card.classList.remove("task-card");
                         card.classList.add("task-card-collapsed");
                     }
 

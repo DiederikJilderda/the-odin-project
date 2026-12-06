@@ -4,8 +4,6 @@ import { saveGlobalState } from "./saveGlobalState.js";
 export function selectProjectColor() {
     const globalState = readGlobalState(); 
 
-    console.log(globalState.colorIndex);
-
     const projectColor = globalState.projectColors[globalState.colorIndex]; 
 
     globalState.colorIndex++;

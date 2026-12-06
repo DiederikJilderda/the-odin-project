@@ -9,8 +9,9 @@ export function startingProjects() {
         new ProjectTab("Home"),
         new ProjectTab("Work"),
         new ProjectTab("Sport")
-    )
+    );
+
+    globalState.colorIndex = 3; 
 
     saveGlobalState(globalState);
 }
-

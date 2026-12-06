@@ -4,6 +4,7 @@ import { readGlobalState } from "./readGlobalState.js";
 import { HighlightTab, ProjectTab } from "./DashboardTab.js";
 import { newProjectHandler } from "./newProjectHandler.js";
 import { startingProjects } from "./startingProjects.js";
+import { startingTasks } from "./startingTasks.js";
 
 import { Task } from "./Task.js";
 import { today } from "./today.js"; 
@@ -26,14 +27,8 @@ export function setGlobalState() {
         defaultState.activeTab = defaultState.dashboardTabList[0];
         saveGlobalState(defaultState);
 
-        defaultState.dashboardTabList.push(
-            new ProjectTab("Home"),
-            new ProjectTab("Work"),
-            new ProjectTab("Sport") 
-        )
-        defaultState.colorIndex = 3; 
-
-        saveGlobalState(defaultState);
+        startingProjects();
+        startingTasks();
 
         return defaultState; 
     }

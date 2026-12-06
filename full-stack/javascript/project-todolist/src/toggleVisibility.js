@@ -3,6 +3,7 @@
 
 import { saveGlobalState } from "./saveGlobalState.js";
 import { readGlobalState } from "./readGlobalState.js";
+import { updateDisplay } from "./updateDisplay.js";
 
 
 export function toggleVisibility() {
@@ -25,4 +26,6 @@ export function toggleVisibility() {
         globalState.visible = true; 
         saveGlobalState(globalState);
     }
+
+    updateDisplay();
 }

@@ -4,7 +4,9 @@ import { updateDisplay } from "./updateDisplay.js";
 
 export function activateTab(activatedTab) {
     const globalState = readGlobalState(); 
+    
     globalState.activeTab = activatedTab; 
+
     saveGlobalState(globalState);
 
     updateDisplay();

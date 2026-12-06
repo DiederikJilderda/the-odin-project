@@ -3,6 +3,7 @@
 
 import { saveGlobalState } from "./saveGlobalState.js";
 import { readGlobalState } from "./readGlobalState.js";
+import { updateDisplay } from "./updateDisplay.js";
 
 
 
@@ -20,13 +21,15 @@ export function toggleExpand() {
         expandButton.setAttribute("src", expandIcons[1]);
         globalState.expanded = false; 
         saveGlobalState(globalState);
-        // mainParent.style.width = "735px";
+        mainParent.style.width = "735px";
     }
 
     else {
         expandButton.setAttribute("src", expandIcons[0]);
         globalState.expanded = true; 
         saveGlobalState(globalState);
-        // mainParent.style.width = "276px";
+        mainParent.style.width = "276px";
     }
+
+    updateDisplay();
 }

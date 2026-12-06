@@ -3,6 +3,7 @@ import { readGlobalState } from "./readGlobalState.js";
 import { deleteDashboardTab } from "./deleteDashboardTab.js"; 
 import { totalTasks } from "./totalTasks.js";
 import { activateTab } from "./activateTab.js";
+import { updateDisplay } from "./updateDisplay.js";
 
 
 export function renderDashboard() {
@@ -42,18 +43,12 @@ export function renderDashboard() {
                 newDashboardTab.append(newProjectName);
 
         
-                // append color picker 
+                // if project: append color picker and delete buttons
                 if (dashboardTab.type === "Project") {
                     const inputColor = document.createElement("input"); 
                     inputColor.classList.add("input-project-color");
                     inputColor.setAttribute("type", "color");
                     inputColor.value = dashboardTab.color;
-                    newDashboardTab.append(inputColor); 
-
-                    inputColor.addEventListener("click", (event) => {event.stopPropagation()});
-                    inputColor.addEventListener("change", () => {dashboardTab.color = inputColor.value; 
-                                                                saveGlobalState(globalState); 
-                                                                });
 
 
                     // append delete button 
@@ -62,7 +57,15 @@ export function renderDashboard() {
                     projectDeleteButton.setAttribute("type", "button"); 
                     projectDeleteButton.textContent = "\u00d7"; 
 
-                    newDashboardTab.append(projectDeleteButton); 
+                    newDashboardTab.append(inputColor, projectDeleteButton); 
+
+
+                    inputColor.addEventListener("click", (event) => {event.stopPropagation()});
+
+                    inputColor.addEventListener("change", () => {   dashboardTab.color = inputColor.value; 
+                                                                    saveGlobalState(globalState); 
+                                                                    updateDisplay();
+                                                                });
 
                     projectDeleteButton.addEventListener("click", (event) => { deleteDashboardTab(dashboardTab, event) });
                 }
