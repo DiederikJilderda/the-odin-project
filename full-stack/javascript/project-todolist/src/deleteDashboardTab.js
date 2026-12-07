@@ -1,9 +1,11 @@
 import { saveGlobalState } from "./saveGlobalState.js";
 import { readGlobalState } from "./readGlobalState.js";
+import { deleteProjectTasks } from "./deleteProjectTasks.js"; 
+import { updateDisplay } from "./updateDisplay.js";
 
 export function deleteDashboardTab(dashboardTab, event) {
-    const globalStates = readGlobalState(); 
-    const dashboardTabList = globalStates.dashboardTabList;
+    const globalState = readGlobalState(); 
+    const dashboardTabList = globalState.dashboardTabList;
 
     if (window.confirm("Are you sure you want to delete this project?")) {
         // delete DOM element 
@@ -11,24 +13,19 @@ export function deleteDashboardTab(dashboardTab, event) {
         domElement.remove();
 
         // delete class instance 
-        const index = dashboardTabList.indexOf(dashboardTab); 
+        const index = dashboardTabList.findIndex( (item) => JSON.stringify(dashboardTab) === JSON.stringify(item)); 
         dashboardTabList.splice(index, 1);
 
         // delete underlying tasks 
-        // dashboardTab.deleteTasks(); 
+        deleteProjectTasks(dashboardTab); 
 
-        // // set focus to today tab if on project tab 
-        // if (this === activeTab) {
-        //     dashboardTabList[0].setFocus();
-        // }
-        // // otherwise update display 
-        // else {
-        //     globalStates.activeTab.renderTasks();
-        // }
+        saveGlobalState(globalState);
+
+        updateDisplay();
     }
     
     // block tab click function execution 
     event.stopPropagation();
 
-    saveGlobalState(globalStates);
+    saveGlobalState(globalState);
 }

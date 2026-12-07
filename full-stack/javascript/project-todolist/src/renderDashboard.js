@@ -67,7 +67,7 @@ export function renderDashboard() {
                                                                     updateDisplay();
                                                                 });
 
-                    projectDeleteButton.addEventListener("click", (event) => { deleteDashboardTab(dashboardTab, event) });
+                    projectDeleteButton.addEventListener("click", (event) => { deleteDashboardTab(dashboardTab, event)});
                 }
 
 

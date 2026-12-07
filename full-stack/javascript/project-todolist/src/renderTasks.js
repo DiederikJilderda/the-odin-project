@@ -1,11 +1,16 @@
 import { readGlobalState } from "./readGlobalState.js";
 import { filterTasks } from "./filterTasks.js";
-import { deleteTask } from "./deleteTask.js"; 
+import { deleteSingleTask } from "./deleteSingleTask.js"; 
 import { dynamicProjectDropdown } from "./dynamicProjectDropdown.js";
 import { toggleCheckbox } from "./toggleCheckbox.js"; 
 import { updateTaskProject } from "./updateTaskProject.js"; 
+import { updateDisplay } from "./updateDisplay.js";
+import { renderProjectHeader } from "./renderProjectHeader.js"
+import { saveGlobalState } from "./saveGlobalState.js";
 
 export function renderTasks() {
+    renderProjectHeader();
+
     const globalState = readGlobalState(); 
     const activeTab = globalState.activeTab; 
 
@@ -26,7 +31,6 @@ export function renderTasks() {
                     // card header 
                     const header = document.createElement("div");
                     header.classList.add("task-header"); 
-                    // console.log(task);
                     task.completed ? header.style.backgroundColor = "#c8c8c8" : header.style.backgroundColor = task.project.color;
 
                         const checkbox = document.createElement("input");
@@ -42,19 +46,23 @@ export function renderTasks() {
                         titleInput.setAttribute("type", "text");
                         titleInput.classList.add("task-title"); 
                         titleInput.value = task.title;                                                      // task title 
-                        // titleInput.addEventListener("change", () => {task.title = titleInput.value; 
-                        //                                             activeTab.updateDashboardNumbers();
-                        //                                         });
-                        // titleInput.addEventListener("keydown",(event) => {if (event.key === "Enter" || event.key === "Escape") {
-                        //                                                     titleInput.blur();}
-                        //                                         });
+                        titleInput.addEventListener("change", () => {   
+                            const globalState = readGlobalState();
+                            let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
+                            updateTask.title = titleInput.value; 
+                            saveGlobalState(globalState); 
+                            updateDisplay();
+                                                                });
+                        titleInput.addEventListener("keydown",(event) => {if (event.key === "Enter" || event.key === "Escape") {
+                                                                            titleInput.blur();}
+                                                                });
 
                         const deleteButton = document.createElement("button"); 
                         deleteButton.setAttribute("type", "button");
                         deleteButton.classList.add("button-delete-task"); 
                         deleteButton.textContent = "\u00d7";
 
-                        deleteButton.addEventListener("click", (event) => { deleteTask(event, task) });
+                        deleteButton.addEventListener("click", (event) => { deleteSingleTask(event, task) });
 
                     header.append(checkbox, titleInput, deleteButton);
 
@@ -75,10 +83,16 @@ export function renderTasks() {
                                     projectHeader.textContent = "Project"; 
 
                                     const projectInput = dynamicProjectDropdown(task.project);                     // task project
-                                    // projectInput.addEventListener("change", () =>   {   const index = dashboardTabList.findIndex( (tab) => tab.projectName === projectInput.value); 
-                                    //                                                     task.project = dashboardTabList[index];
-                                    //                                                     renderTasks();
-                                    //                                                 });
+                                    projectInput.addEventListener("change", () =>   {   
+                                        const globalState = readGlobalState();
+                                        let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
+                                        // updateTask.title = titleInput.value; 
+                                        // saveGlobalState(globalState); 
+                                        // updateDisplay();
+
+                                        const index = globalState.dashboardTabList.findIndex( (tab) => tab.projectName === projectInput.value); 
+                                                                                        updateTask.project = updateTaskdashboardTabList[index];
+                                                                                    });
                                 projectUnit.append(projectHeader, projectInput);
 
                                 // date 
