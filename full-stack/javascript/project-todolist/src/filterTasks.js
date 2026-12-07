@@ -7,8 +7,8 @@ export function filterTasks(activeTab) {
     const visible = globalState.visible; 
 
     let taskList = globalState.taskList; 
-    if (visible === true) {
-        taskList = taskList.filter( (item) => item.completed === true);
+    if (visible === false) {
+        taskList = taskList.filter( (item) => item.completed === false);
     }
     
     let filteredTasks = []; 

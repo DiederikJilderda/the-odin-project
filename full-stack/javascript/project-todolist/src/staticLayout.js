@@ -159,14 +159,14 @@ export function staticLayout() {
                 mainKey.classList.add("main-key"); 
 
                     const expand = document.createElement("img");
-                    globalState.expanded === true ? expand.src = expandIcons[0] : expand.src = expandIcons[1];
-                    expand.title = "Collapse/expand tasks"; 
+                    globalState.expanded === true ? expand.src = expandIcons[1] : expand.src = expandIcons[0];
+                    globalState.expanded === true ? expand.title = "Expand tasks" :  expand.title = "Collapse tasks"; 
                     expand.classList.add("expand");
                     expand.addEventListener("click", () => toggleExpand());
 
                     const visible = document.createElement("img");
                     globalState.visible === false ? visible.src = visibilityIcons[0] : visible.src = visibilityIcons[1];
-                    visible.title = "Toggle completed task visibility"; 
+                    globalState.visible === false ? visible.title = "Show completed tasks" : visible.title = "Hide completed tasks"; 
                     visible.classList.add("visibility");
                     visible.addEventListener("click", () => toggleVisibility());
 

@@ -17,7 +17,7 @@ export function renderTasks() {
     const renderTaskList = filterTasks(activeTab);
 
         for (const task of renderTaskList) {
-            updateTaskProject(task);
+            // updateTaskProject(task);
             const globalState = readGlobalState();
 
             // query parent container 
@@ -40,21 +40,21 @@ export function renderTasks() {
                             card.classList.add("completed");
                         }
 
-                        checkbox.addEventListener("click", (event) => toggleCheckbox(event));
+                        checkbox.addEventListener("click", (event) => toggleCheckbox(event, task));
 
                         const titleInput = document.createElement("input");
                         titleInput.setAttribute("type", "text");
                         titleInput.classList.add("task-title"); 
                         titleInput.value = task.title;                                                      // task title 
                         titleInput.addEventListener("change", () => {   
-                            const globalState = readGlobalState();
-                            let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
-                            updateTask.title = titleInput.value; 
-                            saveGlobalState(globalState); 
-                            updateDisplay();
+                                                                        const globalState = readGlobalState();
+                                                                        let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
+                                                                        updateTask.title = titleInput.value; 
+                                                                        saveGlobalState(globalState); 
+                                                                        updateDisplay();
                                                                 });
-                        titleInput.addEventListener("keydown",(event) => {if (event.key === "Enter" || event.key === "Escape") {
-                                                                            titleInput.blur();}
+                                                                        titleInput.addEventListener("keydown",(event) => {if (event.key === "Enter" || event.key === "Escape") {
+                                                                                                                            titleInput.blur();}
                                                                 });
 
                         const deleteButton = document.createElement("button"); 

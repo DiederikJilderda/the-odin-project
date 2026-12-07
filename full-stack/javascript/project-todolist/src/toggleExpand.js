@@ -18,15 +18,17 @@ export function toggleExpand() {
     const mainParent = document.querySelector(".main"); 
 
     if (globalState.expanded === true) {
-        expandButton.setAttribute("src", expandIcons[1]);
+        expandButton.setAttribute("src", expandIcons[0]);
+        expandButton.setAttribute("title", "Collapse tasks");
         globalState.expanded = false; 
         saveGlobalState(globalState);
         // mainParent.style.width = "735px";
     }
 
     else {
-        expandButton.setAttribute("src", expandIcons[0]);
+        expandButton.setAttribute("src", expandIcons[1]);
         globalState.expanded = true; 
+        expandButton.setAttribute("title", "Expand tasks");
         saveGlobalState(globalState);
         // mainParent.style.width = "276px";
     }

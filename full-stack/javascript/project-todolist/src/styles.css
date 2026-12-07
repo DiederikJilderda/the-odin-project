@@ -159,6 +159,7 @@ img {
 
 .logo, 
 .main-title {
+    cursor: default;
     height: 5rem;
     display: flex; 
     align-items: center;
