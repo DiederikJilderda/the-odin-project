@@ -185,8 +185,7 @@ export function staticLayout() {
                 newTaskButton.type = "button"; 
                 newTaskButton.classList.add("button-new-task");
                 newTaskButton.textContent = "+"; 
-                // newTaskButton.addEventListener("click", () => taskFormPopup());
-                newTaskButton.addEventListener("click", () => dummyTasks());
+                newTaskButton.addEventListener("click", () => taskFormPopup());
             
             newTaskRow.append(newTaskButton);
 

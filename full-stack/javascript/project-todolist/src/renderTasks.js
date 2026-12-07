@@ -3,12 +3,14 @@ import { filterTasks } from "./filterTasks.js";
 import { deleteSingleTask } from "./deleteSingleTask.js"; 
 import { dynamicProjectDropdown } from "./dynamicProjectDropdown.js";
 import { toggleCheckbox } from "./toggleCheckbox.js"; 
-import { updateTaskProject } from "./updateTaskProject.js"; 
 import { updateDisplay } from "./updateDisplay.js";
+import { renderDashboard } from "./renderDashboard.js";
 import { renderProjectHeader } from "./renderProjectHeader.js"
 import { saveGlobalState } from "./saveGlobalState.js";
+import { clearTasks } from "./clearTasks.js"; 
 
 export function renderTasks() {
+    clearTasks();
     renderProjectHeader();
 
     const globalState = readGlobalState(); 
@@ -40,12 +42,18 @@ export function renderTasks() {
                             card.classList.add("completed");
                         }
 
-                        checkbox.addEventListener("click", (event) => toggleCheckbox(event, task));
+                        checkbox.addEventListener("click", (event) => {
+                                                                        toggleCheckbox(event, task);
+                                                                        updateDisplay();
+                                                                    }); 
 
                         const titleInput = document.createElement("input");
                         titleInput.setAttribute("type", "text");
                         titleInput.classList.add("task-title"); 
-                        titleInput.value = task.title;                                                      // task title 
+                        titleInput.value = task.title; 
+                        titleInput.addEventListener("keydown",(event) => {if (event.key === "Enter" || event.key === "Escape") {
+                                                                                                                            titleInput.blur();}
+                                                                });
                         titleInput.addEventListener("change", () => {   
                                                                         const globalState = readGlobalState();
                                                                         let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
@@ -53,9 +61,7 @@ export function renderTasks() {
                                                                         saveGlobalState(globalState); 
                                                                         updateDisplay();
                                                                 });
-                                                                        titleInput.addEventListener("keydown",(event) => {if (event.key === "Enter" || event.key === "Escape") {
-                                                                                                                            titleInput.blur();}
-                                                                });
+                        
 
                         const deleteButton = document.createElement("button"); 
                         deleteButton.setAttribute("type", "button");
@@ -82,17 +88,14 @@ export function renderTasks() {
                                     projectHeader.classList.add("task-subheader");
                                     projectHeader.textContent = "Project"; 
 
-                                    const projectInput = dynamicProjectDropdown(task.project);                     // task project
-                                    // projectInput.addEventListener("change", () =>   {   
-                                    //     const globalState = readGlobalState();
-                                    //     let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
-                                    //     // updateTask.title = titleInput.value; 
-                                    //     // saveGlobalState(globalState); 
-                                    //     // updateDisplay();
-
-                                    //     const index = globalState.dashboardTabList.findIndex( (tab) => tab.projectName === projectInput.value); 
-                                    //                                                     updateTask.project = updateTaskdashboardTabList[index];
-                                    //                                                 });
+                                    const projectInput = dynamicProjectDropdown(task.project); 
+                                    projectInput.addEventListener("change", () => {   
+                                                                                    const globalState = readGlobalState();
+                                                                                    let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
+                                                                                    updateTask.project = globalState.dashboardTabList.find( (tab) => tab.projectName === projectInput.value); 
+                                                                                    saveGlobalState(globalState); 
+                                                                                    updateDisplay();
+                                                                                });
                                 projectUnit.append(projectHeader, projectInput);
 
                                 // date 
@@ -106,10 +109,7 @@ export function renderTasks() {
                                     const dueInput = document.createElement("input"); 
                                     dueInput.classList.add("task-date");
                                     dueInput.setAttribute("type", "date"); 
-                                    dueInput.setAttribute("value", task.due);                             // task due date
-                                    // dueInput.addEventListener("change", () => {task.due = dueInput.value;
-                                    //                                             renderTasks();
-                                    //                                         });
+                                    dueInput.setAttribute("value", task.due);
                                     dueInput.addEventListener("change", () => {   
                                                                                     const globalState = readGlobalState();
                                                                                     let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
@@ -125,7 +125,7 @@ export function renderTasks() {
 
                                     const priorityHeader = document.createElement("div"); 
                                     priorityHeader.classList.add("task-subheader");
-                                    priorityHeader.textContent = "Priority";                                  // task priority 
+                                    priorityHeader.textContent = "Priority";
 
                                     const prioritySelect = document.createElement("select");
                                     prioritySelect.classList.add("task-priority");
@@ -155,10 +155,13 @@ export function renderTasks() {
                                         }
 
                                     prioritySelect.append(optionPriorityLow, optionPriorityMedium, optionPriorityHigh);
-                                    // prioritySelect.addEventListener("change", () => {task.priority = prioritySelect.value; 
-                                    //                                                 activeTab.updateDashboardNumbers();
-                                    //                                                 activeTab.renderTasks();
-                                    //                                             });
+                                    prioritySelect.addEventListener("change", () => {
+                                                                                        const globalState = readGlobalState();
+                                                                                        let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
+                                                                                        updateTask.priority = prioritySelect.value; 
+                                                                                        saveGlobalState(globalState); 
+                                                                                        updateDisplay();
+                                                                                    });
 
                                 priorityUnit.append(priorityHeader, prioritySelect);
 
@@ -176,14 +179,17 @@ export function renderTasks() {
 
                                     const notesInput = document.createElement("textarea");
                                     notesInput.classList.add("task-notes");
-                                    notesInput.value = task.notes;                          // task notes 
-                                        
-                                    // notesInput.addEventListener("change", () =>     {task.notes = notesInput.value;
-                                    //                                                     activeTab.updateDashboardNumbers();
-                                    //                                                 });
-                                    // notesInput.addEventListener("keydown",(event) => {if (event.task === "Enter" || event.key === "Escape") {
-                                    //                                                     notesInput.blur();}
-                                    //                                                 });
+                                    notesInput.value = task.notes; 
+                                    notesInput.addEventListener("keydown",(event) => {if (event.key === "Enter" || event.key === "Escape") {
+                                                                                        notesInput.blur();}
+                                                                                    });
+                                    notesInput.addEventListener("change", () => {
+                                                                                    const globalState = readGlobalState();
+                                                                                    let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
+                                                                                    updateTask.notes = notesInput.value; 
+                                                                                    saveGlobalState(globalState); 
+                                                                                    updateDisplay();
+                                                                                });
 
                                 notesUnit.append(notesHeader, notesInput);
 

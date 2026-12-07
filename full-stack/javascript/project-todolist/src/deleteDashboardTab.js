@@ -7,7 +7,7 @@ export function deleteDashboardTab(dashboardTab, event) {
     const globalState = readGlobalState(); 
     const dashboardTabList = globalState.dashboardTabList;
 
-    if (window.confirm("Are you sure you want to delete this project?")) {
+    if (window.confirm("Are you sure you want to delete this project and all its tasks?")) {
         // delete DOM element 
         const domElement = event.target.closest(".dashboard-tab");
         domElement.remove();

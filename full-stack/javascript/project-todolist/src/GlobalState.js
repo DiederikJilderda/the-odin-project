@@ -3,7 +3,7 @@
 // class for global states 
 export class GlobalState {
     constructor() {
-        this.visible = false;
+        this.visible = true;
         this.expanded = false;
 
         this.colorIndex = 0;

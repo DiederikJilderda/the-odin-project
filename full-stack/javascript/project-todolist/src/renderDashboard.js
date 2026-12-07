@@ -4,9 +4,12 @@ import { deleteDashboardTab } from "./deleteDashboardTab.js";
 import { totalTasks } from "./totalTasks.js";
 import { activateTab } from "./activateTab.js";
 import { updateDisplay } from "./updateDisplay.js";
+import { clearDashboard } from "./clearDashboard.js";
 
 
 export function renderDashboard() {
+    clearDashboard(); 
+    
     const globalState = readGlobalState();
 
     for (const dashboardTab of globalState.dashboardTabList) {

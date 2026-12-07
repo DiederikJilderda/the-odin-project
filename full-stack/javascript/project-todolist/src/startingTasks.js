@@ -13,6 +13,5 @@ export function startingTasks() {
         new Task(globalState.dashboardTabList[4], "Task 05", "", "low", "Add notes")
     );
 
-
     saveGlobalState(globalState);
 }
