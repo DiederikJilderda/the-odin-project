@@ -7,6 +7,7 @@ export class Task {
         this.due = due; 
 
         if (this.due === "") {
+            console.log(today());
             this.due = today();
         }
 

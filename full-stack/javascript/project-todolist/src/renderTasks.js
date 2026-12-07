@@ -83,16 +83,16 @@ export function renderTasks() {
                                     projectHeader.textContent = "Project"; 
 
                                     const projectInput = dynamicProjectDropdown(task.project);                     // task project
-                                    projectInput.addEventListener("change", () =>   {   
-                                        const globalState = readGlobalState();
-                                        let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
-                                        // updateTask.title = titleInput.value; 
-                                        // saveGlobalState(globalState); 
-                                        // updateDisplay();
+                                    // projectInput.addEventListener("change", () =>   {   
+                                    //     const globalState = readGlobalState();
+                                    //     let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
+                                    //     // updateTask.title = titleInput.value; 
+                                    //     // saveGlobalState(globalState); 
+                                    //     // updateDisplay();
 
-                                        const index = globalState.dashboardTabList.findIndex( (tab) => tab.projectName === projectInput.value); 
-                                                                                        updateTask.project = updateTaskdashboardTabList[index];
-                                                                                    });
+                                    //     const index = globalState.dashboardTabList.findIndex( (tab) => tab.projectName === projectInput.value); 
+                                    //                                                     updateTask.project = updateTaskdashboardTabList[index];
+                                    //                                                 });
                                 projectUnit.append(projectHeader, projectInput);
 
                                 // date 
@@ -110,7 +110,13 @@ export function renderTasks() {
                                     // dueInput.addEventListener("change", () => {task.due = dueInput.value;
                                     //                                             renderTasks();
                                     //                                         });
-                                                                            
+                                    dueInput.addEventListener("change", () => {   
+                                                                                    const globalState = readGlobalState();
+                                                                                    let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
+                                                                                    updateTask.due = dueInput.value; 
+                                                                                    saveGlobalState(globalState); 
+                                                                                    updateDisplay();
+                                                                                });                   
                                 dueUnit.append(dueHeader, dueInput);
 
                                 // priority 
