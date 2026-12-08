@@ -22,6 +22,7 @@ export function renderDashboard() {
 
             if (dashboardTab.projectName === globalState.activeTab.projectName) {
                 newDashboardTab.classList.add("dashboard-tab-active");
+                newDashboardTab.style.border = "2px solid dashboardTab.color"; 
             }
 
             dashboard.append(newDashboardTab); 
@@ -64,7 +65,6 @@ export function renderDashboard() {
 
 
                     inputColor.addEventListener("click", (event) => {event.stopPropagation()});
-
                     inputColor.addEventListener("change", () => {   dashboardTab.color = inputColor.value; 
                                                                     saveGlobalState(globalState); 
                                                                     updateDisplay();

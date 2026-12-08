@@ -361,7 +361,7 @@ img {
 
 .tasks {
     display: flex;
-    height: 378px;
+    /* height: 378px; */
     flex-direction: row;
     flex-wrap: wrap;
     gap: 2.0rem;

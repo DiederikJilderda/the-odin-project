@@ -12,20 +12,18 @@ export function deleteDashboardTab(dashboardTab, event) {
         const domElement = event.target.closest(".dashboard-tab");
         domElement.remove();
 
-        // delete class instance 
-        const index = dashboardTabList.findIndex( (item) => JSON.stringify(dashboardTab) === JSON.stringify(item)); 
-        dashboardTabList.splice(index, 1);
-
         // delete underlying tasks 
         deleteProjectTasks(dashboardTab); 
 
-        saveGlobalState(globalState);
+        // delete class instance 
+        // const index = dashboardTabList.findIndex( (item) => item.projectName === dashboardTab.projectName ); 
+        // dashboardTabList.splice(index, 1);
 
+        // saveGlobalState(globalState);
         updateDisplay();
     }
     
     // block tab click function execution 
     event.stopPropagation();
 
-    saveGlobalState(globalState);
 }

@@ -26,14 +26,15 @@ export function renderTasks() {
             const tasksParent = document.querySelector(".tasks"); 
 
                 // new card 
+                let taskProject = globalState.dashboardTabList.find( (item) => item.projectName === task.project.projectName );
                 const card = document.createElement("div"); 
                 card.classList.add("task-card");
-                task.completed ? card.style.borderColor = "#c8c8c8" : card.style.borderColor = task.project.color;
+                task.completed ? card.style.borderColor = "#c8c8c8" : card.style.borderColor = taskProject.color;
 
                     // card header 
                     const header = document.createElement("div");
                     header.classList.add("task-header"); 
-                    task.completed ? header.style.backgroundColor = "#c8c8c8" : header.style.backgroundColor = task.project.color;
+                    task.completed ? header.style.backgroundColor = "#c8c8c8" : header.style.backgroundColor = taskProject.color;
 
                         const checkbox = document.createElement("input");
                         checkbox.setAttribute("type", "checkbox");
@@ -51,16 +52,17 @@ export function renderTasks() {
                         titleInput.setAttribute("type", "text");
                         titleInput.classList.add("task-title"); 
                         titleInput.value = task.title; 
-                        titleInput.addEventListener("keydown",(event) => {if (event.key === "Enter" || event.key === "Escape") {
-                                                                                                                            titleInput.blur();}
-                                                                });
+                        titleInput.addEventListener("keydown",(event) => {
+                                                                            if (event.key === "Enter" || event.key === "Escape") {
+                                                                            titleInput.blur();}
+                                                                        });
                         titleInput.addEventListener("change", () => {   
                                                                         const globalState = readGlobalState();
                                                                         let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
                                                                         updateTask.title = titleInput.value; 
                                                                         saveGlobalState(globalState); 
                                                                         updateDisplay();
-                                                                });
+                                                                    });
                         
 
                         const deleteButton = document.createElement("button"); 
@@ -68,7 +70,10 @@ export function renderTasks() {
                         deleteButton.classList.add("button-delete-task"); 
                         deleteButton.textContent = "\u00d7";
 
-                        deleteButton.addEventListener("click", (event) => { deleteSingleTask(event, task) });
+                        deleteButton.addEventListener("click", (event) => { 
+                                                                            deleteSingleTask(event, task); 
+                                                                            updateDisplay();
+                                                                        });
 
                     header.append(checkbox, titleInput, deleteButton);
 

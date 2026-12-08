@@ -4,12 +4,14 @@ export function renderProjectHeader() {
     const globalState = readGlobalState(); 
     const activeTab = globalState.activeTab;
 
+    const colorTab = globalState.dashboardTabList.find( (item) => item.projectName === activeTab.projectName );
+
     const mainTitle = document.querySelector(".main-title");
-    mainTitle.textContent = activeTab.projectName; 
+    mainTitle.textContent = colorTab.projectName; 
 
     if (activeTab.type === "Project") {
-        mainTitle.style.color = activeTab.color;
-        mainTitle.style.borderColor = activeTab.color;
+        mainTitle.style.color = colorTab.color;
+        mainTitle.style.borderColor = colorTab.color;
 
     }
     else {
