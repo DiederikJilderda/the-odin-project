@@ -116,11 +116,7 @@ export function renderTasks() {
                                     dueInput.setAttribute("type", "date"); 
                                     dueInput.setAttribute("value", task.due);
                                     if (dueInput.value === today()) {
-                                        const taskUnit = dueInput.closest(".task-unit"); 
                                         dueInput.style.fontWeight = "bold";
-                                        // taskUnit.style.border ="solid 2px red";
-
-                                        // dueInput.style.color = "black";
                                     }
 
                                     dueInput.addEventListener("change", () => {   

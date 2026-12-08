@@ -184,7 +184,7 @@ export function staticLayout() {
                     sortByDate.addEventListener("click", () => toggleSorted()); 
 
 
-                mainKey.append(expand, visible, sortByDate);
+                mainKey.append(expand, visible);
 
                 // Today date 
                 const todayDate = document.createElement("div"); 

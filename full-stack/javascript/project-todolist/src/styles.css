@@ -315,7 +315,7 @@ img {
     flex-direction: row;
     align-items: center;
     margin-right: auto;
-    gap: 1.25rem;
+    gap: 1.0rem;
 }
 
 .main-date {
@@ -492,7 +492,6 @@ img {
     accent-color: var(--lightblue);
     margin: 0;
 }
-
 
 .task-notes {
     font-style: italic;

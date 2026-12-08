@@ -144,5 +144,12 @@ export function taskFormPopup() {
                                                         notesInput.blur();}
                                                     });
 
-    submitProjectButton.addEventListener("click", () => newTaskHandler());
+    submitProjectButton.addEventListener("click", () => { 
+                                                            if (titleInput.value != "") {
+                                                                newTaskHandler() 
+                                                            }
+                                                            else {
+                                                                alert("Please describe your task.")
+                                                            }
+                                                        });
 }

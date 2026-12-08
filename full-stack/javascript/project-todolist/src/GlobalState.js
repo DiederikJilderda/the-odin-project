@@ -5,7 +5,6 @@ export class GlobalState {
     constructor() {
         this.visible = true;
         this.expanded = false;
-        this.sorted = false; 
 
         this.colorIndex = 0;
         this.projectColors = [ 
