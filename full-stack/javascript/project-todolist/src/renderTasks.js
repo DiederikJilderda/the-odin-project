@@ -4,10 +4,10 @@ import { deleteSingleTask } from "./deleteSingleTask.js";
 import { dynamicProjectDropdown } from "./dynamicProjectDropdown.js";
 import { toggleCheckbox } from "./toggleCheckbox.js"; 
 import { updateDisplay } from "./updateDisplay.js";
-import { renderDashboard } from "./renderDashboard.js";
 import { renderProjectHeader } from "./renderProjectHeader.js"
 import { saveGlobalState } from "./saveGlobalState.js";
 import { clearTasks } from "./clearTasks.js"; 
+import { today } from "./today.js";
 
 export function renderTasks() {
     clearTasks();
@@ -115,6 +115,14 @@ export function renderTasks() {
                                     dueInput.classList.add("task-date");
                                     dueInput.setAttribute("type", "date"); 
                                     dueInput.setAttribute("value", task.due);
+                                    if (dueInput.value === today()) {
+                                        const taskUnit = dueInput.closest(".task-unit"); 
+                                        dueInput.style.fontWeight = "bold";
+                                        // taskUnit.style.border ="solid 2px red";
+
+                                        // dueInput.style.color = "black";
+                                    }
+
                                     dueInput.addEventListener("change", () => {   
                                                                                     const globalState = readGlobalState();
                                                                                     let updateTask = globalState.taskList.find( (item) => JSON.stringify(task) === JSON.stringify(item));
@@ -185,7 +193,7 @@ export function renderTasks() {
                                     const notesInput = document.createElement("textarea");
                                     notesInput.classList.add("task-notes");
                                     notesInput.value = task.notes; 
-                                    notesInput.addEventListener("keydown",(event) => {if (event.key === "Enter" || event.key === "Escape") {
+                                    notesInput.addEventListener("keydown",(event) => {if (event.key === "Enter" && event.shiftKey === false || event.key === "Escape") {
                                                                                         notesInput.blur();}
                                                                                     });
                                     notesInput.addEventListener("change", () => {

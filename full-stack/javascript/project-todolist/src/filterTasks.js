@@ -1,4 +1,5 @@
 import { readGlobalState } from "./readGlobalState.js";
+import { sortTasks } from "./sortTasks.js"; 
 import { today } from "./today.js";
 
 export function filterTasks(activeTab) {
@@ -36,8 +37,14 @@ export function filterTasks(activeTab) {
                 }
             }
         }
+        
+        if (globalState.sorted === true) {
+            return filteredTasks = sortTasks(filteredTasks);
+        } 
 
-        return filteredTasks; 
+        else {
+            return filteredTasks;
+        }
     }
 
     if (activeTab.type === "Project") {
@@ -47,8 +54,13 @@ export function filterTasks(activeTab) {
             }
         }
 
-        return filteredTasks
-    }
+        if (globalState.sorted === true) {
+            return filteredTasks = sortTasks(filteredTasks);
+        } 
 
+        else {
+            return filteredTasks;
+        }
+    }
 }
 

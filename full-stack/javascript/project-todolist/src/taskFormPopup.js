@@ -1,6 +1,7 @@
 import { readGlobalState } from "./readGlobalState.js";
 import { dynamicProjectDropdown } from "./dynamicProjectDropdown.js"; 
 import { newTaskHandler } from "./newTaskHandler.js"; 
+import { today } from "./today.js";
 
 
 export function taskFormPopup() {
@@ -72,7 +73,8 @@ export function taskFormPopup() {
                         const dueInput = document.createElement("input"); 
                         dueInput.classList.add("modal-date");
                         dueInput.setAttribute("type", "date"); 
-                        dueInput.setAttribute("id", "due-input");     
+                        dueInput.setAttribute("id", "due-input"); 
+                        dueInput.value = today();
                         dueInput.required = true;                                           // task due date
 
                     dueUnit.append(dueHeader, dueInput);
@@ -90,16 +92,10 @@ export function taskFormPopup() {
                         prioritySelect.classList.add("modal-priority");
                         prioritySelect.setAttribute("id", "priority-input");
 
-                            const optionPriorityDefault = document.createElement("option");
-                            optionPriorityDefault.hidden = true; 
-                            optionPriorityDefault.defaultSelected = true; 
-                            optionPriorityDefault.disabled = true; 
-                            optionPriorityDefault.textContent = "select priority";
-                            optionPriorityDefault.value = "low";
-
                             const optionPriorityLow = document.createElement("option"); 
                             optionPriorityLow.setAttribute("value", "low");
                             optionPriorityLow.textContent = "Low";
+                            optionPriorityLow.defaultSelected = true;
 
                             const optionPriorityMedium = document.createElement("option"); 
                             optionPriorityMedium.setAttribute("value", "medium");
@@ -109,7 +105,7 @@ export function taskFormPopup() {
                             optionPriorityHigh.setAttribute("value", "high");
                             optionPriorityHigh.textContent = "High";
 
-                        prioritySelect.append(optionPriorityDefault, optionPriorityLow, optionPriorityMedium, optionPriorityHigh);
+                        prioritySelect.append(optionPriorityLow, optionPriorityMedium, optionPriorityHigh);
 
                     priorityUnit.append(priorityHeader, prioritySelect);
 
@@ -144,7 +140,7 @@ export function taskFormPopup() {
                                                         titleInput.blur();}
                                                     });
 
-    notesInput.addEventListener("keydown",(event) => { if (event.key === "Enter" || event.key === "Escape") {
+    notesInput.addEventListener("keydown",(event) => { if (event.key === "Enter" && event.shiftKey === false || event.key === "Escape") {
                                                         notesInput.blur();}
                                                     });
 

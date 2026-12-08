@@ -315,7 +315,15 @@ img {
     flex-direction: row;
     align-items: center;
     margin-right: auto;
-    gap: 1rem;
+    gap: 1.25rem;
+}
+
+.main-date {
+    color: var(--darkblue);
+    cursor: default;
+    margin-left: auto; 
+    display: flex; 
+    gap: 0.25rem;
 }
 
 .key-item {
@@ -357,6 +365,13 @@ img {
     cursor: pointer;
     height: 1.75rem; 
     width: auto;
+}
+
+.sort-by-date {
+    cursor: pointer;
+    height: 1.25rem; 
+    width: auto;
+    margin-left: 0.25rem;
 }
 
 .tasks {

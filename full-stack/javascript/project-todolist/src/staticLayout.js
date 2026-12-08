@@ -1,16 +1,18 @@
 // import logoImg from "./images/logo.png";
-// import todayImg from "./images/today.png";
+// import highlightsImg from "./images/user.png";
 // import projectsImg from "./images/projects.png";
 // import expandImg from "./images/expanded.png";
 // import collapseImg from "./images/collapsed.png"; 
 // import hiddenImg from "./images/visibility/hidden grey200.png";
 // import visibleImg from "./images/visibility/visible grey70.png";
+// import sortedImg from "./images/today70.png";
+// import unsortedImg from "./images/today200.png";
 
 
 
 // Import images 
 const logoImg = "./images/logo.png";
-const todayImg = "./images/today.png";
+const highlightsImg = "./images/user.png";
 const projectsImg = "./images/projects.png";
 
 const expandImg = "./images/expanded.png";
@@ -19,8 +21,12 @@ const collapseImg = "./images/collapsed.png";
 const hiddenImg = "./images/visibility/hidden grey200.png";
 const visibleImg = "./images/visibility/visible grey70.png";
 
+const sortedImg = "./images/today70.png";
+const unsortedImg = "./images/today200.png";
+
 const expandIcons = [expandImg, collapseImg];
 const visibilityIcons = [hiddenImg, visibleImg]; 
+const sortedIcons = [unsortedImg, sortedImg]; 
 
 
 
@@ -30,12 +36,13 @@ import { readGlobalState } from "./readGlobalState.js";
 
 import { toggleExpand } from "./toggleExpand.js"; 
 import { toggleVisibility } from "./toggleVisibility.js"; 
+import { toggleSorted } from "./toggleSorted.js"
 
 import { newProjectHandler } from "./newProjectHandler.js";
 import { updateDisplay } from "./updateDisplay.js";
-
-import { dummyTasks } from "./dummyTasks.js";
 import { taskFormPopup } from "./taskFormPopup.js";
+
+import { today } from "./today.js";
 
 
 
@@ -64,7 +71,7 @@ export function staticLayout() {
                     rowHighlights.classList.add("row");
 
                         const highlights = document.createElement("img");
-                        highlights.src = todayImg;
+                        highlights.src = highlightsImg;
                         highlights.classList.add("icon");
 
                         const highlightsHeader = document.createElement("div");
@@ -154,7 +161,7 @@ export function staticLayout() {
             const mainLegend = document.createElement("div"); 
             mainLegend.classList.add("main-legend");
             
-                // stuff 
+                // buttons 
                 const mainKey = document.createElement("div"); 
                 mainKey.classList.add("main-key"); 
 
@@ -170,7 +177,19 @@ export function staticLayout() {
                     visible.classList.add("visibility");
                     visible.addEventListener("click", () => toggleVisibility());
 
-                mainKey.append(expand, visible);
+                    const sortByDate = document.createElement("img");
+                    globalState.sorted === false ? sortByDate.src = sortedIcons[0] : sortByDate.src = sortedIcons[1]; 
+                    sortByDate.setAttribute("title", "Sort by due date"); 
+                    sortByDate.classList.add("sort-by-date");
+                    sortByDate.addEventListener("click", () => toggleSorted()); 
+
+
+                mainKey.append(expand, visible, sortByDate);
+
+                // Today date 
+                const todayDate = document.createElement("div"); 
+                todayDate.classList.add("main-date");
+                todayDate.textContent = "Today: " + today(); 
             
             mainLegend.append(mainKey);
 
