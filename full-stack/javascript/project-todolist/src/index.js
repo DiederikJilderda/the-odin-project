@@ -10,5 +10,13 @@ import { updateDisplay } from "./updateDisplay.js";
     setGlobalState();
     staticLayout(); 
     updateDisplay();
+
+    popupform();
 })();
 
+
+
+function popupform() {
+    const button = document.querySelector(".button-new-task"); 
+    button.click();
+}

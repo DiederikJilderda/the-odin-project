@@ -1,6 +1,5 @@
 import { saveGlobalState } from "./saveGlobalState.js";
 import { readGlobalState } from "./readGlobalState.js";
-import { deleteProjectTasks } from "./deleteProjectTasks.js"; 
 import { updateDisplay } from "./updateDisplay.js";
 
 export function deleteDashboardTab(dashboardTab, event) {
@@ -12,14 +11,15 @@ export function deleteDashboardTab(dashboardTab, event) {
         const domElement = event.target.closest(".dashboard-tab");
         domElement.remove();
 
-        // delete underlying tasks 
-        deleteProjectTasks(dashboardTab); 
+        // delete project-connected tasks 
+        const newTaskList = globalState.taskList.filter( (task) => task.project.projectName !== dashboardTab.projectName);
+        globalState.taskList = newTaskList; 
 
-        // delete class instance 
-        // const index = dashboardTabList.findIndex( (item) => item.projectName === dashboardTab.projectName ); 
-        // dashboardTabList.splice(index, 1);
+        // delete project instance 
+        const index = dashboardTabList.findIndex( (item) => item.projectName === dashboardTab.projectName ); 
+        dashboardTabList.splice(index, 1);
 
-        // saveGlobalState(globalState);
+        saveGlobalState(globalState);
         updateDisplay();
     }
     
