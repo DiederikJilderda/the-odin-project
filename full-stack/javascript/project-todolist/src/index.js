@@ -1,4 +1,4 @@
-import "./styles.css";
+// import "./styles.css";
 
 import { setGlobalState } from "./setGlobalState.js"; 
 import { staticLayout } from "./staticLayout.js";
