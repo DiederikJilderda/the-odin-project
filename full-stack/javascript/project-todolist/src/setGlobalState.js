@@ -2,12 +2,8 @@ import { GlobalState } from "./GlobalState.js";
 import { saveGlobalState } from "./saveGlobalState.js";
 import { readGlobalState } from "./readGlobalState.js";
 import { HighlightTab, ProjectTab } from "./DashboardTab.js";
-import { newProjectHandler } from "./newProjectHandler.js";
 import { startingProjects } from "./startingProjects.js";
 import { startingTasks } from "./startingTasks.js";
-
-import { Task } from "./Task.js";
-import { today } from "./today.js"; 
 
 
 // read locally stored global state or set new default state 
@@ -28,7 +24,6 @@ export function setGlobalState() {
         saveGlobalState(defaultState);
 
         startingProjects();
-        startingTasks();
 
         return defaultState; 
     }

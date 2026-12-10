@@ -1,6 +1,4 @@
 import { selectProjectColor } from "./selectProjectColor.js"; 
-import { readGlobalState } from "./readGlobalState.js";
-import { saveGlobalState } from "./saveGlobalState.js";
 
 export class DashboardTab {
 }

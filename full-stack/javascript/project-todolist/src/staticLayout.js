@@ -1,28 +1,28 @@
-// import logoImg from "./images/logo.png";
-// import highlightsImg from "./images/user.png";
-// import projectsImg from "./images/projects.png";
-// import expandImg from "./images/expanded.png";
-// import collapseImg from "./images/collapsed.png"; 
-// import hiddenImg from "./images/visibility/hidden grey200.png";
-// import visibleImg from "./images/visibility/visible grey70.png";
-// import sortedImg from "./images/today70.png";
-// import unsortedImg from "./images/today200.png";
+import logoImg from "./images/logo.png";
+import highlightsImg from "./images/user.png";
+import projectsImg from "./images/projects.png";
+import expandImg from "./images/expanded.png";
+import collapseImg from "./images/collapsed.png"; 
+import hiddenImg from "./images/visibility/hidden grey200.png";
+import visibleImg from "./images/visibility/visible grey70.png";
+import sortedImg from "./images/today70.png";
+import unsortedImg from "./images/today200.png";
 
 
 
 // Import images 
-const logoImg = "./images/logo.png";
-const highlightsImg = "./images/user.png";
-const projectsImg = "./images/projects.png";
+// const logoImg = "./images/logo.png";
+// const highlightsImg = "./images/user.png";
+// const projectsImg = "./images/projects.png";
 
-const expandImg = "./images/expanded.png";
-const collapseImg = "./images/collapsed.png"; 
+// const expandImg = "./images/expanded.png";
+// const collapseImg = "./images/collapsed.png"; 
 
-const hiddenImg = "./images/visibility/hidden grey200.png";
-const visibleImg = "./images/visibility/visible grey70.png";
+// const hiddenImg = "./images/visibility/hidden grey200.png";
+// const visibleImg = "./images/visibility/visible grey70.png";
 
-const sortedImg = "./images/today70.png";
-const unsortedImg = "./images/today200.png";
+// const sortedImg = "./images/today70.png";
+// const unsortedImg = "./images/today200.png";
 
 const expandIcons = [expandImg, collapseImg];
 const visibilityIcons = [hiddenImg, visibleImg]; 

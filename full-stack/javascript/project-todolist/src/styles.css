@@ -194,7 +194,7 @@ img {
 
 #input-new-project, 
 .input-new-project {
-    width: 10.75rem;
+    width: 12rem;
     border-top-left-radius: var(--button-radius);
     border-bottom-left-radius: var(--button-radius);
     background-color: white;
@@ -240,12 +240,12 @@ img {
 }
 
 .button-new-task {
-    width: 12.75rem;
+    width: 14rem;
     height: 2.0rem;
     color: white; 
     font-weight: bold;
     text-align: left; 
-    padding-left: 0.7rem;
+    padding-left: .7rem;
     background-image: linear-gradient(to right, var(--grey50) 0, var(--grey50) 2rem, var(--grey230) 2rem);
     border-top-right-radius: var(--button-radius);
     border-bottom-right-radius: var(--button-radius);
@@ -261,7 +261,7 @@ img {
         content: "New task";
         color: var(--grey50); 
         font-weight: normal;
-        margin-left: 3.5rem;
+        margin-left: 4.25rem;
     }
 }
 
@@ -297,7 +297,7 @@ img {
 .main-title {
     font-size: 2.75rem; 
     color: var(--darkblue);
-    margin-bottom: 2rem; 
+    margin-bottom: 3.75rem; 
     margin-top: 0.25rem;
     border-bottom: 3px solid var(--lightblue);
 }
@@ -306,7 +306,7 @@ img {
     display: flex; 
     flex-direction: row;
     align-items: center;
-    margin-bottom: 1.75rem; 
+    margin-bottom: 0.75rem; 
     margin-top: -1.5rem;
 }
 
@@ -376,7 +376,6 @@ img {
 
 .tasks {
     display: flex;
-    /* height: 378px; */
     flex-direction: row;
     flex-wrap: wrap;
     gap: 2.0rem;
@@ -521,8 +520,6 @@ img {
 }
 
 
-
-
 .modal-background {
     position: fixed; 
     z-index: 5; 
@@ -544,86 +541,110 @@ img {
 
 .modal-card {
     z-index: 10; 
-    height: 16.5rem;
-    width: 20rem; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 26rem; 
     background: white;
-    /* border-style: solid;
-    border-width: 4px;
-    border-color: var(--lightblue); */
     border: none;
-    border-top-right-radius: 1.5rem;
-    border-bottom-right-radius: 1.5rem;
+    border-radius: 0.75rem;
 }
 
 .modal-header {
-    border-top-right-radius: 1.2rem;
-    background-color: var(--lightblue);
-    height: 3.5rem;
+    width: 100%;
+    background-color: var(--darkblue);
+    height: 4.5rem;
     display: flex; 
     flex-direction: row;
     align-items: center;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
 }
 
 .modal-header, 
 .modal-content {
-    padding: 1.0rem;
+    padding: 2.0rem;
 }
 
 .modal-title {
     font-size: 16px;
     font-weight: bold;
-    padding: 0.4rem;
-    color: var(--grey50);
-    background-color: var(--lightblue);
+    color: white; 
+    background: none;
     border: none; 
     outline: none; 
     width: 100%;
-    margin-left: -5px;
 
-    &:hover {
-        outline: 2px dotted var(--darkblue);
-        /* color: var(--lightblue); */
+    &:hover::placeholder {
+        color: white;
     }
 
     &:focus {
-        background: var(--grey245); 
         font-weight: normal;
-        color: var(--grey50);
-        /* outline: 1.5px solid var(--darkblue); */
+        color: white;
         outline: none; 
+        font-weight: bold;
     }
 
     &::placeholder {
-        color: rgb(100,100,100);
-        font-size: 14px;
+        color: var(--grey230);
         font-weight: normal;
-        font-style: italic;
+    }
+
+    &:focus::placeholder {
+        color: var(--darkblue);
     }
 }
 
-.button-submit-task {
+.modal-button-submit {
     cursor: pointer;
     height: 2.00rem; 
-    width: 2.00rem; 
-    background-color: white;
+    width: 50%;
+    margin-top: -1.25rem;
+    margin-bottom: 2.0rem; 
+    background-color: var(--lightblue);
+    border-radius: 0.5rem;
     border: none;
-    border-top-right-radius: 0.75rem;
     color: var(--grey50);
-    font-size: 22px;
-    font-weight: bold;
-    outline: solid 2px var(--grey170);
+    font-size: 14px;
+    outline: solid 2px var(--lightblue);
 
     &:hover {
-        background-color: var(--grey50);
-        color: white;
+        font-weight: bold;
         outline: solid 2px var(--grey50);
     }
 }
 
+.modal-button-cancel {
+    height: 1.5rem;
+    width: 1.5rem; 
+    display: flex; 
+    align-items: center;
+    text-align: center;
+    text-justify: center;
+    justify-content: center;
+    background: none; 
+    border: none; 
+    outline: none; 
+    cursor: pointer;
+    font-size: 16pt;
+    color: white;
+
+    &:hover {
+        border-radius: 50%;
+        background: white;
+        color: var(--grey50);
+    }
+}
+
 .modal-content {
-    display: grid; 
-    grid-template-columns: 50% 50%;
-    gap: 0.75rem;
+    width: 100%;
+    display: flex; 
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 2.0rem;
+    gap: 2.0rem;
 }
 
 .modal-content input,
@@ -635,9 +656,17 @@ img {
     margin-left: -3px;
 }
 
+#project-input::after {
+    content:"+";
+}
+
 .modal-content select,
 .modal-content input[type="date"] {
     cursor: pointer;
+}
+
+.modal-column {
+    width: 50%;
 }
 
 .modal-unit {
@@ -650,16 +679,15 @@ img {
     font-size: 14px;
     color: var(--grey170);
     cursor: default;
+    margin-bottom: 0.1rem;
 }
 
 
 .modal-notes {
     font-style: italic;
-    border-bottom-right-radius: 1rem;
-
     font-size: 14px; 
-    height: 9.5rem;
-    width: 8.0rem;
+    height: 10rem;
+    width: 100%;
     resize: none;
     border: solid 1px var(--grey230);
 }

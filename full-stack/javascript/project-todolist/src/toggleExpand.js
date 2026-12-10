@@ -1,5 +1,5 @@
-// import expandImg from "./images/expanded.png";
-// import collapseImg from "./images/collapsed.png"; 
+import expandImg from "./images/expanded.png";
+import collapseImg from "./images/collapsed.png"; 
 
 import { saveGlobalState } from "./saveGlobalState.js";
 import { readGlobalState } from "./readGlobalState.js";
@@ -10,8 +10,8 @@ import { updateDisplay } from "./updateDisplay.js";
 export function toggleExpand() {
     const globalState = readGlobalState();
 
-    const expandImg = "images/expanded.png";
-    const collapseImg = "images/collapsed.png"; 
+    // const expandImg = "images/expanded.png";
+    // const collapseImg = "images/collapsed.png"; 
     const expandIcons = [expandImg, collapseImg]; 
 
     const expandButton = document.querySelector(".expand");

@@ -1,6 +1,3 @@
-// localStorage.removeItem("globalStates");
-
-// class for global states 
 export class GlobalState {
     constructor() {
         this.visible = true;

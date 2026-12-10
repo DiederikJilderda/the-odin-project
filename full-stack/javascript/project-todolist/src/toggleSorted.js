@@ -1,8 +1,8 @@
-// import sortedImg from "./images/today70.png";
-// import unsortedImg from "./images/today200.png";
+import sortedImg from "./images/today70.png";
+import unsortedImg from "./images/today200.png";
 
-const sortedImg = "./images/today70.png";
-const unsortedImg = "./images/today200.png";
+// const sortedImg = "./images/today70.png";
+// const unsortedImg = "./images/today200.png";
 const sortedIcons = [unsortedImg, sortedImg]; 
 
 import { readGlobalState } from "./readGlobalState.js";

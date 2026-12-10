@@ -19,10 +19,10 @@ export function taskFormPopup() {
     modalContainer.classList.add("modal-container");
     modalBackground.append(modalContainer); 
 
-    const submitProjectButton = document.createElement("button");
-    submitProjectButton.type = "button";
-    submitProjectButton.textContent = "+";
-    submitProjectButton.classList.add("button-submit-task");
+    const cancelButton = document.createElement("button");
+    cancelButton.type = "button"; 
+    cancelButton.classList.add("modal-button-cancel");
+    cancelButton.textContent = "\u00d7"; 
 
     const modalCard = document.createElement("form");
     modalCard.classList.add("modal-card");
@@ -35,10 +35,10 @@ export function taskFormPopup() {
                 titleInput.setAttribute("type", "text");
                 titleInput.setAttribute("id", "title-input");                              // task title
                 titleInput.classList.add("modal-title"); 
-                titleInput.placeholder = "task description";
+                titleInput.placeholder = "What is your task?";
                 titleInput.required = true; 
 
-            header.append(titleInput, submitProjectButton);
+            header.append(titleInput, cancelButton);
 
             // card content  
             const content = document.createElement("div"); 
@@ -46,6 +46,7 @@ export function taskFormPopup() {
 
                 // left column 
                 const left = document.createElement("div"); 
+                left.classList.add("modal-column");
 
                     // project 
                     const projectUnit = document.createElement("div"); 
@@ -53,7 +54,7 @@ export function taskFormPopup() {
 
                         const projectHeader = document.createElement("label"); 
                         projectHeader.classList.add("modal-subheader");
-                        projectHeader.textContent = "Project"; 
+                        projectHeader.textContent = "Category"; 
                         projectHeader.setAttribute("for", "project-input");
 
                         const projectInput = dynamicProjectDropdown(activeTab);                  // task project
@@ -113,6 +114,7 @@ export function taskFormPopup() {
 
                 // right column 
                 const right = document.createElement("div"); 
+                right.classList.add("modal-column");
 
                     const notesUnit = document.createElement("div"); 
                     notesUnit.classList.add("modal-unit");
@@ -130,11 +132,18 @@ export function taskFormPopup() {
                     notesUnit.append(notesHeader, notesInput);
                 right.append(notesUnit); 
             content.append(left, right);
-        modalCard.append(header, content);
+
+            const submitProjectButton = document.createElement("button");
+            submitProjectButton.type = "button";
+            submitProjectButton.textContent = "Create task";
+            submitProjectButton.classList.add("modal-button-submit");
+
+        modalCard.append(header, content, submitProjectButton);
     modalContainer.append(modalCard);
 
     // // event listeners 
     modalBackground.addEventListener("click", (event) => {if (event.target === modalBackground) {event.target.remove()}});
+    cancelButton.addEventListener("click", () => modalBackground.click());
 
     titleInput.addEventListener("keydown",(event) => { if (event.key === "Enter" || event.key === "Escape") {
                                                         titleInput.blur();}

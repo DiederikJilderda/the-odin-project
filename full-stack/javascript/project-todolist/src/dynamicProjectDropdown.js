@@ -21,4 +21,4 @@ export function dynamicProjectDropdown(project) {
     }
 
     return projectInput;
-}
+} 
